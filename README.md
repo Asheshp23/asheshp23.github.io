@@ -5,7 +5,7 @@
 
 Enterprise iOS work in healthcare and agriculture, used by hundreds of professionals every day. The newer work runs its intelligence locally: Apple's Foundation Models, guided generation, sensor data that never leaves the phone.
 
-Live site: [asheshp23.github.io/ashesh-patel.github.io](https://asheshp23.github.io/ashesh-patel.github.io/)
+Live site: [asheshp23.github.io](https://asheshp23.github.io/)
 
 ## Building the site
 
