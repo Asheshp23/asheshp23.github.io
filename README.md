@@ -7,6 +7,19 @@ Enterprise iOS work in healthcare and agriculture, used by hundreds of professio
 
 Live site: [asheshp23.github.io/ashesh-patel.github.io](https://asheshp23.github.io/ashesh-patel.github.io/)
 
+## Building the site
+
+The page is static HTML styled with Tailwind CSS 4. GitHub Pages serves `index.html` and the built stylesheet at `css/site.css`, both of which are committed, so there is no build step on the server.
+
+After changing any class in `index.html`, rebuild the stylesheet and commit it:
+
+```
+npm install
+npm run build
+```
+
+`npm run dev` rebuilds on every save, and `npm run serve` puts the site on http://localhost:4321. The Tailwind theme, the vine styles and the print rules live in `src/input.css`.
+
 ## Where this is going
 
 The industry is pointing at agents, on-device models and spatial computing. I take one up when it makes an app quieter, more private, or less work to use, and leave it alone when it only makes the app newer.

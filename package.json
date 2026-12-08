@@ -1,0 +1,15 @@
+{
+  "name": "ashesh-patel-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio site, served by GitHub Pages from index.html and the built stylesheet in css/.",
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o css/site.css --minify",
+    "dev": "tailwindcss -i src/input.css -o css/site.css --watch",
+    "serve": "python3 -m http.server 4321"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

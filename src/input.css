@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@source "../index.html";
+
+/* Emerald on zinc. The vine rail is the only place the accent runs at
+   full strength; everything else sits at low alpha over zinc-950. */
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* the width at which the vine rail appears */
+  --breakpoint-vine: 54rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-zinc-950);
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-emerald-400) 28%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-emerald-400);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  /* Fraunces is a variable face; these settings are what give it the
+     soft, slightly wonky cut the rest of the page is built around. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-variation-settings: "SOFT" 70, "WONK" 1, "opsz" 96;
+  }
+  .display-lg { font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 144; }
+  .display-sm { font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 48; }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.075'/%3E%3C/svg%3E");
+  }
+
+  /* ── the vine ─────────────────────────────────────────────── */
+  .stem-svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .stem-ghost { stroke: var(--color-emerald-600); stroke-width: 1.2; stroke-dasharray: 2 8; opacity: 0.22; }
+  .stem { stroke: var(--color-emerald-500); stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .root { stroke: var(--color-emerald-600); stroke-width: 1.3; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.6; }
+
+  .node {
+    position: absolute;
+    z-index: 6;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+  .node .seed {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 9999px;
+    background: var(--color-emerald-500);
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .node .leaf {
+    width: 26px;
+    height: 26px;
+    flex: none;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.5s ease;
+  }
+  .node .leaf path {
+    stroke: var(--color-emerald-400);
+    stroke-width: 1.3;
+    fill: color-mix(in oklab, var(--color-emerald-400) 12%, transparent);
+    transition: fill 0.3s ease;
+  }
+  .node .leaf line { stroke: var(--color-emerald-400); stroke-width: 0.9; opacity: 0.5; }
+  .node .name {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: lowercase;
+    white-space: nowrap;
+    color: var(--color-zinc-400);
+    opacity: 0.36;
+    transition: opacity 0.3s ease, color 0.3s ease;
+  }
+  .node:hover .leaf path,
+  .node:focus-visible .leaf path { fill: color-mix(in oklab, var(--color-emerald-400) 28%, transparent); }
+  .node:hover .name { opacity: 1; }
+  .node[aria-current="true"] .name { opacity: 1; color: var(--color-emerald-400); }
+
+  .bloom {
+    position: absolute;
+    z-index: 6;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+    transition: transform 0.8s cubic-bezier(0.2, 1.3, 0.4, 1), opacity 0.6s ease;
+  }
+  .bloom.open { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  /* ── reveal on enter ──────────────────────────────────────── */
+  /* The .js class is added by script, so with no JavaScript every
+     block is simply visible and nothing can be stranded. */
+  .js .reveal { opacity: 0; transform: translate3d(0, 14px, 0); }
+  .js .reveal.in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.3, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .js .reveal.d1.in { transition-delay: 0.05s; }
+  .js .reveal.d2.in { transition-delay: 0.1s; }
+  .js .reveal.d3.in { transition-delay: 0.15s; }
+  .js .reveal.d4.in { transition-delay: 0.2s; }
+
+  /* ── first-visit cue ──────────────────────────────────────── */
+  .cue-drop {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 60% 0 60% 0;
+    background: var(--color-emerald-400);
+    box-shadow: 0 0 8px color-mix(in oklab, var(--color-emerald-400) 50%, transparent);
+    animation: cue-run 2.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  }
+  @keyframes cue-run {
+    0%   { transform: translateX(0) rotate(45deg) scale(0.4); opacity: 0; }
+    25%  { opacity: 1; }
+    75%  { opacity: 1; }
+    100% { transform: translateX(42px) rotate(45deg) scale(1); opacity: 0; }
+  }
+}
+
+/* ── reduced motion: a plain, quiet document ────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .reveal.in { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .node .leaf,
+  .node .seed,
+  .bloom { transition: none !important; }
+  .stem,
+  .root { stroke-dashoffset: 0 !important; }
+  .wash,
+  #cue { display: none !important; }
+}
+
+/* ── print: a plain one-page resume ─────────────────────────── */
+@media print {
+  @page { margin: 16mm; }
+  html, body { background: #fff !important; color: #18181b !important; }
+  #vine, #thread, #bar, #cue, .grain, .wash, .footer-dot { display: none !important; }
+  main { padding: 0 !important; }
+  .band { max-width: none !important; padding: 18px 0 !important; border-bottom: 1px solid #d4d4d8 !important; break-inside: avoid; }
+  .js .reveal, .js .reveal.in { opacity: 1 !important; transform: none !important; }
+  h1 { font-size: 30px !important; max-width: none !important; }
+  h2 { font-size: 20px !important; }
+  .card, .tile, .pkg-row, .pill { background: none !important; border: 1px solid #d4d4d8 !important; border-radius: 6px !important; break-inside: avoid; }
+  .card *, .tile *, .pkg-row, .lede, p { color: #3f3f46 !important; }
+  h1, h2, h3, strong, .card-name { color: #18181b !important; }
+  .work { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  .card-link, .btn { border: 1px solid #d4d4d8 !important; background: none !important; color: #18181b !important; }
+  .card-link::after, a.tile::after { content: attr(href); display: block; font-size: 8.5px; color: #71717a; word-break: break-all; }
+  .card-link svg, .tile svg, .btn svg { display: none !important; }
+}
