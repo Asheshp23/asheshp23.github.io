@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ashesh Patel — iOS Developer</title>
-<meta name="description" content="Ashesh Patel — iOS developer in Toronto. Native Swift and SwiftUI apps for healthcare and agriculture, on-device AI, and enterprise Swift packages." />
+<title>Ashesh Patel, iOS Developer</title>
+<meta name="description" content="Ashesh Patel, iOS developer in Toronto. Swift and SwiftUI apps for healthcare and agriculture, on-device intelligence with Apple's Foundation Models, and spatial work with ARKit." />
 <meta name="author" content="Ashesh Patel" />
 <meta name="theme-color" content="#0d1210" />
 <link rel="canonical" href="https://asheshp23.github.io/ashesh-patel.github.io/" />
 
 <meta property="og:type" content="profile" />
-<meta property="og:title" content="Ashesh Patel — iOS Developer" />
-<meta property="og:description" content="Native Swift and SwiftUI apps for healthcare and agriculture, on-device AI, and enterprise Swift packages." />
+<meta property="og:title" content="Ashesh Patel, iOS Developer" />
+<meta property="og:description" content="Swift and SwiftUI apps for healthcare and agriculture, on-device intelligence with Apple's Foundation Models, and spatial work with ARKit." />
 <meta property="og:url" content="https://asheshp23.github.io/ashesh-patel.github.io/" />
 <meta name="twitter:card" content="summary" />
 
@@ -126,6 +126,8 @@ a { color: inherit; text-decoration: none; }
   padding: 22px var(--gutter) 22px calc(var(--rail) + 58px);
   font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
   pointer-events: none;
+  /* fade so content scrolling underneath stays legible */
+  background: linear-gradient(180deg, rgba(13,18,16,.97) 0%, rgba(13,18,16,.86) 52%, rgba(13,18,16,0) 100%);
 }
 #bar a { pointer-events: auto; }
 #bar-name { color: var(--stone); letter-spacing: .22em; text-transform: uppercase; }
@@ -151,8 +153,8 @@ main { position: relative; z-index: 3; padding-left: calc(var(--rail) + 58px); p
 h1 {
   font-family: var(--display); font-weight: 300;
   font-variation-settings: 'SOFT' 80, 'WONK' 1, 'opsz' 144;
-  font-size: clamp(40px, 6.6vw, 72px); line-height: 1.04; letter-spacing: -1.5px;
-  margin-bottom: 26px; max-width: 14ch; text-wrap: balance;
+  font-size: clamp(34px, 6.4vw, 68px); line-height: 1.06; letter-spacing: -1.4px;
+  margin-bottom: 26px; max-width: 15ch; text-wrap: balance;
 }
 h1 em { font-style: italic; color: var(--moss); font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; }
 .lede { font-size: 15.5px; color: var(--stone); max-width: 54ch; line-height: 1.78; margin-bottom: 30px; }
@@ -220,6 +222,7 @@ h1 em { font-style: italic; color: var(--moss); font-variation-settings: 'SOFT' 
 .tag-store { color: var(--pollen); border: 1px solid rgba(224,178,94,.3); }
 .tag-oss { color: var(--moss); border: 1px solid rgba(156,188,126,.3); }
 .tag-new { color: var(--dogrose); border: 1px solid rgba(208,145,162,.35); }
+.tag-wip { color: var(--stone); border: 1px solid var(--edge); }
 .card-desc { font-size: 13.5px; color: var(--stone); line-height: 1.72; margin-bottom: 15px; }
 .card-bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 22px; }
 .card-bullets li { font-size: 12.5px; color: var(--ash); padding-left: 18px; position: relative; }
@@ -227,6 +230,12 @@ h1 em { font-style: italic; color: var(--moss); font-variation-settings: 'SOFT' 
 .card-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
 .card-link { font-size: 12px; color: var(--moss); display: inline-flex; align-items: center; gap: 6px; padding: 7px 15px; border-radius: 100px; border: 1px solid rgba(156,188,126,.24); transition: background .25s ease, border-color .25s ease; }
 .card-link:hover { background: rgba(156,188,126,.10); border-color: var(--edge-up); }
+
+code { font-family: var(--mono); font-size: .92em; color: var(--moss); }
+
+/* ── stance line ───────────────────────────────────────────── */
+.stance { font-size: 14.5px; color: var(--stone); max-width: 62ch; line-height: 1.76; margin-bottom: 26px; }
+.stance strong { color: var(--lichen); font-weight: 500; }
 
 /* ── grids ─────────────────────────────────────────────────── */
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(228px, 1fr)); gap: 12px; }
@@ -252,6 +261,7 @@ a.tile:hover { background: var(--bark-up); border-color: var(--edge-up); transfo
 .pkg-row:nth-child(even) { border-radius: 4px 22px 4px 22px; }
 .pkg-row:hover { background: var(--bark-up); border-color: var(--edge-up); }
 .pkg-row strong { color: var(--lichen); font-weight: 500; }
+.pkg-row .pkg-note { color: var(--ash); }
 
 /* ── contact ───────────────────────────────────────────────── */
 #contact { padding-bottom: 72px; }
@@ -361,15 +371,17 @@ footer .dot { width: 5px; height: 5px; border-radius: 60% 0 60% 0; background: v
   <!-- 01 · intro -->
   <section class="band" id="hero" data-node="intro" aria-label="Introduction">
     <p class="eyebrow reveal">iOS developer · Toronto</p>
-    <h1 class="reveal d1">Building native iOS apps <em>people actually use.</em></h1>
-    <p class="lede reveal d2">Enterprise work in healthcare and agriculture — apps used by hundreds of professionals every day. Clean Swift architecture, real API integration, and on-device AI.</p>
+    <h1 class="reveal d1">iOS apps that think on the device <em>and stay out of the way.</em></h1>
+    <p class="lede reveal d2">Enterprise work in healthcare and agriculture, used by hundreds of professionals every day. The newer work runs its intelligence locally: Apple's Foundation Models, guided generation, sensor data that never leaves the phone.</p>
     <div class="pills reveal d3">
       <span class="pill">Swift</span>
       <span class="pill">SwiftUI</span>
-      <span class="pill">MVVM</span>
-      <span class="pill">Firebase</span>
-      <span class="pill">On-Device AI</span>
+      <span class="pill">Swift Concurrency</span>
+      <span class="pill">Foundation Models</span>
+      <span class="pill">SwiftData</span>
+      <span class="pill">ARKit</span>
       <span class="pill">MapKit</span>
+      <span class="pill">Firebase</span>
       <span class="pill">Swift Package Manager</span>
     </div>
     <div class="links reveal d4">
@@ -391,7 +403,7 @@ footer .dot { width: 5px; height: 5px; border-radius: 60% 0 60% 0; background: v
   <section class="band" id="projects" data-node="projects" aria-label="Projects">
     <div class="head reveal">
       <h2>Projects</h2>
-      <span class="count"><b>04</b> on the App Store · <b>02</b> open source</span>
+      <span class="count"><b>04</b> on the App Store · <b>03</b> in progress · <b>02</b> open source</span>
     </div>
 
     <div class="work">
@@ -403,11 +415,11 @@ footer .dot { width: 5px; height: 5px; border-radius: 60% 0 60% 0; background: v
           <span class="tag tag-store">App Store</span>
           <span class="tag tag-new">new</span>
         </div>
-        <p class="card-desc">AI-powered reflection tool that helps you untangle your thoughts. Write what is on your mind — Apple Intelligence helps you see it differently. Fully on-device, completely private.</p>
+        <p class="card-desc">Write down what is on your mind and read it back differently. Apple Intelligence does the work on the phone, so the writing never leaves it.</p>
         <ul class="card-bullets">
-          <li>Built on Apple Intelligence via FoundationModels — no cloud, no backend</li>
-          <li>On-device processing ensures complete user privacy</li>
-          <li>Designed for clarity when your mind will not quiet down</li>
+          <li>Built on the FoundationModels framework, with no server behind it</li>
+          <li>Entries and the model both stay on the device</li>
+          <li>Made for the nights when your mind will not settle</li>
         </ul>
         <div class="card-links">
           <a class="card-link" href="https://apps.apple.com/us/app/mindful-prism/id6772832020" target="_blank" rel="noopener">App Store <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
@@ -417,16 +429,17 @@ footer .dot { width: 5px; height: 5px; border-radius: 60% 0 60% 0; background: v
       <article class="card reveal d1">
         <span class="ord">02</span>
         <div class="card-top">
-          <h3 class="card-name">WiDonate</h3>
-          <span class="tag tag-store">App Store</span>
+          <h3 class="card-name">Respire</h3>
+          <span class="tag tag-wip">in progress</span>
         </div>
-        <p class="card-desc">Charitable giving platform enabling round-up donations with each purchase, supporting nonprofits and athletic programs.</p>
+        <p class="card-desc">Breathwork that reads the room before it speaks. The spoken opening of each session is written on the phone, from the time of day, the weather, and the pulse it just measured.</p>
         <ul class="card-bullets">
-          <li>Seamless payment integration for frictionless micro-donations</li>
-          <li>Intuitive UX for effortless charitable contributions</li>
+          <li>Guided generation with <code>@Generable</code> types, so each line of the opening has one job</li>
+          <li>Pulse read from the camera with a PPG pipeline, processed on the device</li>
+          <li>Falls back to written openings when the model is unavailable, so a session never fails to start</li>
         </ul>
         <div class="card-links">
-          <a class="card-link" href="https://apps.apple.com/us/app/widonate/id6752963961" target="_blank" rel="noopener">App Store <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
+          <a class="card-link" href="https://github.com/Asheshp23/Respire" target="_blank" rel="noopener">GitHub <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
         </div>
       </article>
 
@@ -436,10 +449,10 @@ footer .dot { width: 5px; height: 5px; border-radius: 60% 0 60% 0; background: v
           <h3 class="card-name">Deveron Field Ops</h3>
           <span class="tag tag-store">App Store</span>
         </div>
-        <p class="card-desc">Agriculture field management application serving 500+ farms with real-time mapping and data collection tools.</p>
+        <p class="card-desc">Field management for agriculture, used across 500+ farms, with mapping and data collection for crews working the fields.</p>
         <ul class="card-bullets">
-          <li>Integrated MapKit and built custom Swift packages</li>
-          <li>Reduced app build times by 30% through dependency optimization</li>
+          <li>MapKit integration and custom Swift packages for the field tools</li>
+          <li>Cut build times by 30% by reworking the dependency graph</li>
         </ul>
         <div class="card-links">
           <a class="card-link" href="https://apps.apple.com/us/app/deveron-field-ops/id1589186774" target="_blank" rel="noopener">App Store <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
@@ -452,10 +465,10 @@ footer .dot { width: 5px; height: 5px; border-radius: 60% 0 60% 0; background: v
           <h3 class="card-name">Deveron Lab Ops</h3>
           <span class="tag tag-store">App Store</span>
         </div>
-        <p class="card-desc">Laboratory workflow management for agricultural testing facilities with real-time data sync.</p>
+        <p class="card-desc">Lab workflow management for agricultural testing facilities, with results that sync as they are entered.</p>
         <ul class="card-bullets">
-          <li>RESTful API integration and real-time data synchronization</li>
-          <li>Automated testing pipeline for production reliability</li>
+          <li>REST API integration and live data sync between lab and field</li>
+          <li>Automated test pipeline run before each release</li>
         </ul>
         <div class="card-links">
           <a class="card-link" href="https://apps.apple.com/us/app/deveron-lab-ops/id1600213314" target="_blank" rel="noopener">App Store <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
@@ -465,13 +478,55 @@ footer .dot { width: 5px; height: 5px; border-radius: 60% 0 60% 0; background: v
       <article class="card reveal">
         <span class="ord">05</span>
         <div class="card-top">
+          <h3 class="card-name">Routefy</h3>
+          <span class="tag tag-wip">in progress</span>
+        </div>
+        <p class="card-desc">Route planner for care workers. It builds the day around the hours a client can actually be visited, then orders the stops by the travel between them.</p>
+        <ul class="card-bullets">
+          <li>MapKit routing bounded by each client's working-hour windows</li>
+          <li>Planner drops a day that cannot be served rather than proposing one that fails</li>
+        </ul>
+      </article>
+
+      <article class="card reveal d1">
+        <span class="ord">06</span>
+        <div class="card-top">
+          <h3 class="card-name">PickleRef AR</h3>
+          <span class="tag tag-wip">prototype</span>
+        </div>
+        <p class="card-desc">Line calling for pickleball through the camera. It finds the net, holds the court in place, and follows the ball against it.</p>
+        <ul class="card-bullets">
+          <li>ARKit world tracking with RealityKit for the court overlay</li>
+          <li>Ball detection running against the live camera feed</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <span class="ord">07</span>
+        <div class="card-top">
+          <h3 class="card-name">WiDonate</h3>
+          <span class="tag tag-store">App Store</span>
+        </div>
+        <p class="card-desc">Round-up giving. Each purchase rounds up and the difference goes to a nonprofit or an athletic program.</p>
+        <ul class="card-bullets">
+          <li>Payment integration built for small, repeated donations</li>
+          <li>Setup and giving kept to a few taps</li>
+        </ul>
+        <div class="card-links">
+          <a class="card-link" href="https://apps.apple.com/us/app/widonate/id6752963961" target="_blank" rel="noopener">App Store <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
+        </div>
+      </article>
+
+      <article class="card reveal d1">
+        <span class="ord">08</span>
+        <div class="card-top">
           <h3 class="card-name">JournalAI &amp; JournalAnalyzer</h3>
           <span class="tag tag-oss">open source</span>
         </div>
-        <p class="card-desc">Privacy-focused journaling with on-device AI analysis — no cloud dependencies, all processing stays on device.</p>
+        <p class="card-desc">Journaling with the analysis running locally. Entries are read by a model on the phone and are never uploaded.</p>
         <ul class="card-bullets">
-          <li>Local LLM processing for complete user privacy</li>
-          <li>AI-powered entry enhancement and mood analysis</li>
+          <li>Local model inference, with no account and no sync</li>
+          <li>Mood summaries and entry rewriting computed on the device</li>
         </ul>
         <div class="card-links">
           <a class="card-link" href="https://github.com/Asheshp23/JournalAI" target="_blank" rel="noopener">JournalAI <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
@@ -479,16 +534,16 @@ footer .dot { width: 5px; height: 5px; border-radius: 60% 0 60% 0; background: v
         </div>
       </article>
 
-      <article class="card reveal d1">
-        <span class="ord">06</span>
+      <article class="card reveal">
+        <span class="ord">09</span>
         <div class="card-top">
           <h3 class="card-name">HearingTestApp</h3>
           <span class="tag tag-oss">open source</span>
         </div>
-        <p class="card-desc">Medical-grade audiometry testing for healthcare professionals with clinically calibrated audio processing.</p>
+        <p class="card-desc">Audiometry for healthcare professionals. Plays calibrated tones and records the threshold at which each one is heard.</p>
         <ul class="card-bullets">
-          <li>Real-time audio processing with AVAudioEngine</li>
-          <li>Calibrated frequency response for clinical accuracy</li>
+          <li>Tones generated and measured with AVAudioEngine</li>
+          <li>Frequency response calibrated for clinical use</li>
         </ul>
         <div class="card-links">
           <a class="card-link" href="https://github.com/Asheshp23/Hearing-Test-App" target="_blank" rel="noopener">GitHub <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
@@ -498,7 +553,33 @@ footer .dot { width: 5px; height: 5px; border-radius: 60% 0 60% 0; background: v
     </div>
   </section>
 
-  <!-- 03 · prompts -->
+  <!-- 03 · direction -->
+  <section class="band" id="direction" data-node="direction" aria-label="Where this is going">
+    <div class="head reveal">
+      <h2>Where this is going</h2>
+      <span class="count">three bets</span>
+    </div>
+    <p class="stance reveal d1">The industry is pointing at agents, on-device models and spatial computing. I take one up when it makes an app <strong>quieter, more private, or less work to use</strong>, and leave it alone when it only makes the app newer. Everything below is either in a shipped app or in code I am writing now.</p>
+    <div class="grid">
+      <div class="tile reveal">
+        <div class="tile-title">shipping</div>
+        <div class="tile-name">Intelligence that stays on the phone</div>
+        <div class="tile-desc">Foundation Models with typed output through <code>@Generable</code>, an availability check before every call, and a written fallback for every generated line. In Mindful Prism and Respire today.</div>
+      </div>
+      <div class="tile reveal d1">
+        <div class="tile-title">adopting</div>
+        <div class="tile-name">Apps an agent can operate</div>
+        <div class="tile-desc">App Intents and entities, so what an app can do is addressable by Siri, by Spotlight, and by whatever assistant layer lands next, rather than being reachable only by tapping through the UI.</div>
+      </div>
+      <div class="tile reveal d2">
+        <div class="tile-title">prototyping</div>
+        <div class="tile-name">Sensors and the room around you</div>
+        <div class="tile-desc">ARKit and RealityKit for holding a model against the real world, and camera signal processing such as the PPG pulse pipeline that reads a heartbeat without a watch.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · prompts -->
   <section class="band" id="tools" data-node="prompts" aria-label="AI prompt tools">
     <div class="head reveal">
       <h2>AI prompt tools</h2>
@@ -507,7 +588,7 @@ footer .dot { width: 5px; height: 5px; border-radius: 60% 0 60% 0; background: v
     <div class="grid">
       <a class="tile reveal" href="https://gudprompt.com/c/swiftassist-ios-developer-s-ai-12009140" target="_blank" rel="noopener">
         <span class="tile-name">SwiftPromptKit <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></span>
-        <span class="tile-desc">Swift code generation prompts for iOS developers</span>
+        <span class="tile-desc">Prompts for generating Swift, written for iOS developers</span>
       </a>
       <a class="tile reveal d1" href="https://gudprompt.com/c/prompts-for-meditation-92835967" target="_blank" rel="noopener">
         <span class="tile-name">Guided Meditation <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></span>
@@ -520,63 +601,69 @@ footer .dot { width: 5px; height: 5px; border-radius: 60% 0 60% 0; background: v
     </div>
   </section>
 
-  <!-- 04 · skills -->
+  <!-- 05 · skills -->
   <section class="band" id="skills" data-node="skills" aria-label="Technical skills">
     <div class="head reveal">
       <h2>Technical skills</h2>
-      <span class="count">five areas</span>
+      <span class="count">six areas</span>
     </div>
     <div class="grid">
       <div class="tile reveal">
         <div class="tile-title">Language &amp; UI</div>
-        <div class="tile-row">Swift &amp; SwiftUI</div>
+        <div class="tile-row">Swift, SwiftUI</div>
         <div class="tile-row">UIKit</div>
-        <div class="tile-row">Combine &amp; async/await</div>
+        <div class="tile-row">Swift Concurrency, Combine</div>
       </div>
       <div class="tile reveal d1">
+        <div class="tile-title">On-device intelligence</div>
+        <div class="tile-row">Foundation Models</div>
+        <div class="tile-row">Guided generation, tool calling</div>
+        <div class="tile-row">Availability checks and fallbacks</div>
+      </div>
+      <div class="tile reveal d2">
         <div class="tile-title">Architecture</div>
         <div class="tile-row">MVVM, Clean Architecture</div>
         <div class="tile-row">Swift Package Manager</div>
         <div class="tile-row">Dependency injection</div>
       </div>
-      <div class="tile reveal d2">
-        <div class="tile-title">Backend &amp; Data</div>
-        <div class="tile-row">Firebase</div>
-        <div class="tile-row">RESTful APIs, GraphQL</div>
-        <div class="tile-row">Socket.IO, Core Data</div>
-      </div>
       <div class="tile reveal d3">
-        <div class="tile-title">Testing &amp; Performance</div>
-        <div class="tile-row">Unit &amp; UI testing</div>
-        <div class="tile-row">CI/CD pipelines</div>
-        <div class="tile-row">Memory &amp; build optimization</div>
+        <div class="tile-title">Sensors &amp; spatial</div>
+        <div class="tile-row">ARKit, RealityKit, SceneKit</div>
+        <div class="tile-row">MapKit, HealthKit</div>
+        <div class="tile-row">AVFoundation, camera signal work</div>
       </div>
       <div class="tile reveal d4">
-        <div class="tile-title">iOS Frameworks</div>
-        <div class="tile-row">MapKit</div>
-        <div class="tile-row">AVAudioEngine, HealthKit</div>
-        <div class="tile-row">Foundation Models (on-device AI)</div>
+        <div class="tile-title">Backend &amp; data</div>
+        <div class="tile-row">SwiftData, Core Data</div>
+        <div class="tile-row">REST, GraphQL, Socket.IO</div>
+        <div class="tile-row">Firebase</div>
+      </div>
+      <div class="tile reveal d4">
+        <div class="tile-title">Testing &amp; performance</div>
+        <div class="tile-row">Unit and UI testing</div>
+        <div class="tile-row">CI/CD pipelines</div>
+        <div class="tile-row">Memory and build time</div>
       </div>
     </div>
   </section>
 
-  <!-- 05 · packages -->
+  <!-- 06 · packages -->
   <section class="band" id="packages" data-node="packages" aria-label="Enterprise Swift packages">
     <div class="head reveal">
       <h2>Enterprise Swift packages</h2>
       <span class="count">internal</span>
     </div>
     <div class="pkg">
-      <div class="pkg-row reveal"><strong>OAuth 2.0 Salesforce wrapper</strong> — Authentication package for Salesforce integration</div>
-      <div class="pkg-row reveal d1"><strong>RESTful networking layer</strong> — API client with structured error handling and retry logic</div>
-      <div class="pkg-row reveal d2"><strong>MapKit utilities</strong> — Location helpers and annotation management for field apps</div>
+      <div class="pkg-row reveal"><strong>OAuth 2.0 Salesforce wrapper</strong> <span class="pkg-note">· authentication and token refresh for Salesforce integration</span></div>
+      <div class="pkg-row reveal d1"><strong>REST networking layer</strong> <span class="pkg-note">· API client with structured error handling and retry logic</span></div>
+      <div class="pkg-row reveal d2"><strong>MapKit utilities</strong> <span class="pkg-note">· location helpers and annotation management for field apps</span></div>
     </div>
   </section>
 
-  <!-- 06 · contact -->
+  <!-- 07 · contact -->
   <section class="band" id="contact" data-node="contact" aria-label="Contact">
     <h2 class="reveal">Let's build something<br><em>worth tending.</em></h2>
-    <p class="reveal d1">Open to iOS roles and contract work.</p>
+    <p class="reveal d1">Open to iOS roles and contract work, and most interested in apps that have to stay private, work offline, or both.</p>
     <div class="links reveal d2">
       <a href="mailto:asheshp23@gmail.com" class="btn btn-seed">asheshp23@gmail.com</a>
       <a href="https://linkedin.com/in/asheshp23" target="_blank" rel="noopener" class="btn btn-bare">LinkedIn</a>
@@ -604,7 +691,7 @@ footer .dot { width: 5px; height: 5px; border-radius: 60% 0 60% 0; background: v
   const $  = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const clamp = (v, lo = 0, hi = 1) => v < lo ? lo : v > hi ? hi : v;
-  // deterministic, tiny irregularities — nothing in a plant is straight
+  // deterministic, tiny irregularities, because nothing in a plant is straight
   const jitter = i => ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 - 0.5;
 
   /* ── reveal on enter ─────────────────────────────────────── */

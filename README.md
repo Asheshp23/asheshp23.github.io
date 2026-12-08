@@ -1,55 +1,81 @@
 # Ashesh Patel
-## iOS Developer
+## iOS Developer, Toronto
 
-**Swift • SwiftUI • MVVM Architecture • Performance Optimization**
+**Swift · SwiftUI · Foundation Models · ARKit · Swift Package Manager**
 
-iOS developer with experience building enterprise applications for the healthcare and agriculture sectors. Specializing in API integration, automated testing, and Swift package development.
+Enterprise iOS work in healthcare and agriculture, used by hundreds of professionals every day. The newer work runs its intelligence locally: Apple's Foundation Models, guided generation, sensor data that never leaves the phone.
 
-## Featured Projects
+Live site: [asheshp23.github.io/ashesh-patel.github.io](https://asheshp23.github.io/ashesh-patel.github.io/)
 
-**WiDonate** - [App Store](https://apps.apple.com/us/app/widonate/id6752963961)
-- Charitable giving platform enabling round-up donations with each purchase.
-- Built seamless payment integration supporting nonprofits and athletic programs.
-- Developed an intuitive user experience for effortless charitable contributions.
+## Where this is going
 
-**Deveron Field Ops** - [App Store](https://apps.apple.com/us/app/deveron-field-ops/id1589186774)
-- Agriculture field management application for 500+ farms.
-- Integrated MapKit and built custom Swift packages.
-- Reduced app build times by 30% through dependency optimization.
+The industry is pointing at agents, on-device models and spatial computing. I take one up when it makes an app quieter, more private, or less work to use, and leave it alone when it only makes the app newer.
 
-**Deveron Lab Ops** - [App Store](https://apps.apple.com/us/app/deveron-lab-ops/id1600213314)
-- Laboratory workflow management serving agricultural testing facilities.
-- Implemented real-time data synchronization and RESTful API integration.
-- Developed an automated testing pipeline for production reliability.
+- **Shipping.** Foundation Models with typed output through `@Generable`, an availability check before every call, and a written fallback for every generated line.
+- **Adopting.** App Intents and entities, so what an app can do is addressable by Siri, by Spotlight, and by whatever assistant layer lands next.
+- **Prototyping.** ARKit and RealityKit for holding a model against the real world, and camera signal processing that reads a heartbeat without a watch.
 
-**JournalAI** - [GitHub](https://github.com/Asheshp23/JournalAI) & **JournalAnalyzer** [GitHub](https://github.com/Asheshp23/JournalAnalyzer.git)
-- Privacy-focused journaling app with on-device AI analysis and enhancement of journal entries.
-- Local LLM processing without cloud dependencies.
+## Projects
 
-**HearingTestApp** - [GitHub](https://github.com/Asheshp23/Hearing-Test-App)
-- Medical-grade audiometry testing for healthcare professionals.
-- Real-time audio processing with AVAudioEngine.
-- Calibrated frequency response for clinical accuracy.
+**Mindful Prism** · [App Store](https://apps.apple.com/us/app/mindful-prism/id6772832020)
+- Write down what is on your mind and read it back differently.
+- Built on the FoundationModels framework, with no server behind it.
+- Entries and the model both stay on the device.
 
-**AI Development Tools**
-- Swift code generation prompts for iOS developers
-  - [SwiftPromptKit: iOS Developer's AI Prompt Toolkit](https://gudprompt.com/c/swiftassist-ios-developer-s-ai-12009140)
-- Mindfulness and breath work guidance prompts
-  - [Guided Meditation & Mindfulness Prompts](https://gudprompt.com/c/prompts-for-meditation-92835967)
-  - [Breath Work Essentials: Your Stress Relief Toolkit](https://gudprompt.com/c/breath-work-exercises-44565957)
+**Respire** · in progress · [GitHub](https://github.com/Asheshp23/Respire)
+- Breathwork where the spoken opening of each session is written on the phone, from the time of day, the weather, and the pulse it just measured.
+- Guided generation with `@Generable` types, so each line of the opening has one job.
+- Pulse read from the camera with a PPG pipeline, processed on the device.
+- Falls back to written openings when the model is unavailable, so a session never fails to start.
 
-**Enterprise Swift Packages**
-- OAuth 2.0 authentication wrapper for Salesforce integration.
-- RESTful API networking layer with error handling.
-- MapKit utilities for location-based applications.
+**Deveron Field Ops** · [App Store](https://apps.apple.com/us/app/deveron-field-ops/id1589186774)
+- Field management for agriculture, used across 500+ farms.
+- MapKit integration and custom Swift packages for the field tools.
+- Cut build times by 30% by reworking the dependency graph.
 
-## Technical Experience
+**Deveron Lab Ops** · [App Store](https://apps.apple.com/us/app/deveron-lab-ops/id1600213314)
+- Lab workflow management for agricultural testing facilities.
+- REST API integration and live data sync between lab and field.
+- Automated test pipeline run before each release.
 
-**Architecture:** MVVM, Swift Package Manager, dependency injection  
-**Testing:** Unit testing, UI testing, automated CI/CD pipelines  
-**Backend:** Firebase, RESTful APIs, Socket.IO, GraphQL  
-**Performance:** Memory optimization, build time reduction, crash analytics
+**Routefy** · in progress
+- Route planner for care workers, built around the hours a client can actually be visited.
+- MapKit routing bounded by each client's working-hour windows.
+
+**PickleRef AR** · prototype
+- Line calling for pickleball through the camera.
+- ARKit world tracking with RealityKit for the court overlay.
+
+**WiDonate** · [App Store](https://apps.apple.com/us/app/widonate/id6752963961)
+- Round-up giving, where each purchase rounds up and the difference goes to a nonprofit or an athletic program.
+
+**JournalAI** · [GitHub](https://github.com/Asheshp23/JournalAI) and **JournalAnalyzer** · [GitHub](https://github.com/Asheshp23/JournalAnalyzer)
+- Journaling with the analysis running locally. Entries are never uploaded.
+
+**HearingTestApp** · [GitHub](https://github.com/Asheshp23/Hearing-Test-App)
+- Audiometry for healthcare professionals, with tones generated and measured through AVAudioEngine.
+
+## AI prompt tools
+
+- [SwiftPromptKit](https://gudprompt.com/c/swiftassist-ios-developer-s-ai-12009140), prompts for generating Swift
+- [Guided Meditation](https://gudprompt.com/c/prompts-for-meditation-92835967)
+- [Breath Work Essentials](https://gudprompt.com/c/breath-work-exercises-44565957)
+
+## Enterprise Swift packages
+
+- OAuth 2.0 Salesforce wrapper, with authentication and token refresh
+- REST networking layer, with structured error handling and retry logic
+- MapKit utilities, with location helpers and annotation management
+
+## Technical skills
+
+**Language and UI:** Swift, SwiftUI, UIKit, Swift Concurrency, Combine
+**On-device intelligence:** Foundation Models, guided generation, tool calling, availability fallbacks
+**Architecture:** MVVM, Clean Architecture, Swift Package Manager, dependency injection
+**Sensors and spatial:** ARKit, RealityKit, SceneKit, MapKit, HealthKit, AVFoundation
+**Backend and data:** SwiftData, Core Data, REST, GraphQL, Socket.IO, Firebase
+**Testing and performance:** unit and UI testing, CI/CD pipelines, memory and build time
 
 ## Contact
-📧 asheshp23@gmail.com | 💼 [LinkedIn](https://linkedin.com/in/asheshp23)
 
+asheshp23@gmail.com · [LinkedIn](https://linkedin.com/in/asheshp23) · [GitHub](https://github.com/Asheshp23)
