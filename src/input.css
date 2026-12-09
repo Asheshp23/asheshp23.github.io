@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source "../index.html";
+@source "../work/**/*.html";
 
 /* Emerald on zinc. The vine rail is the only place the accent runs at
    full strength; everything else sits at low alpha over zinc-950. */
@@ -92,6 +93,11 @@
     padding-left: calc(var(--edge) + var(--rail));
     padding-right: calc(var(--edge) + var(--gutter));
   }
+
+  /* A page with no vine has nothing to reserve the rail for. Setting the
+     variable here rather than the padding keeps the centring in step,
+     because --edge resolves against whatever element uses it. */
+  .shell-flush { --rail: var(--gutter); }
 
   /* Fraunces is a variable face; these settings are what give it the
      soft, slightly wonky cut the rest of the page is built around. */
