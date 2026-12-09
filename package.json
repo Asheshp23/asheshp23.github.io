@@ -6,7 +6,8 @@
   "scripts": {
     "build": "tailwindcss -i src/input.css -o css/site.css --minify",
     "dev": "tailwindcss -i src/input.css -o css/site.css --watch",
-    "serve": "python3 -m http.server 4321"
+    "serve": "python3 -m http.server 4321",
+    "og": "bash scripts/render-og.sh"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",

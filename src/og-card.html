@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400;500&family=Fragment+Mono&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #09090b;
+    color: #e4e4e7;
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* the same two washes the site uses, scaled to the card */
+  .wash { position: absolute; border-radius: 9999px; filter: blur(90px); }
+  .wash-a { left: -160px; top: -200px; width: 620px; height: 500px; background: #065f46; opacity: 0.55; }
+  .wash-b { right: -140px; bottom: -220px; width: 520px; height: 560px; background: #78350f; opacity: 0.26; }
+
+  .grain {
+    position: absolute; inset: 0; opacity: 0.5; mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.075'/%3E%3C/svg%3E");
+  }
+
+  .frame {
+    position: relative; z-index: 2;
+    height: 100%;
+    padding: 70px 76px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+
+  .eyebrow {
+    font-family: "Fragment Mono", monospace;
+    font-size: 17px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: #a1a1aa;
+  }
+  .eyebrow b { color: #fcd34d; font-weight: 400; letter-spacing: 0.14em; }
+
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 300;
+    font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 144;
+    font-size: 70px; line-height: 1.04; letter-spacing: -1.6px;
+    max-width: 15ch;
+    text-wrap: balance;
+  }
+  h1 em { font-style: italic; color: #34d399; }
+  h1.small { font-size: 60px; max-width: 16ch; }
+
+  .foot {
+    display: flex; align-items: center; gap: 14px;
+    font-family: "Fragment Mono", monospace;
+    font-size: 16px; letter-spacing: 0.1em; color: #a1a1aa;
+  }
+  .dot { width: 5px; height: 5px; border-radius: 9999px; background: #34d399; flex: none; }
+
+  /* the leaf, same path as the site's vine */
+  .mark { position: absolute; right: 54px; bottom: 34px; z-index: 1; opacity: 0.9; }
+  .mark .blade { fill: rgba(52,211,153,0.10); stroke: #34d399; stroke-width: 0.5; stroke-linejoin: round; }
+  .mark .vein { fill: none; stroke: #34d399; stroke-width: 0.3; stroke-linecap: round; opacity: 0.55; }
+</style>
+</head>
+<body>
+  <div class="wash wash-a"></div>
+  <div class="wash wash-b"></div>
+
+  <svg class="mark" width="330" height="358" viewBox="0 0 24 26" aria-hidden="true" style="transform: rotate(14deg)">
+    <path class="vein" d="M12 25.2C11.7 23.6 11.6 22.2 11.9 20.9"/>
+    <path class="blade" d="M11.9 20.9C8.2 18.4 4.2 14.6 4.9 9.9C5.6 5.4 10.6 3.2 13.1 1.4C14.6 4 17.9 8.4 17.6 13.2C17.1 17 14.6 19.6 11.9 20.9Z"/>
+    <path class="vein" d="M11.9 20.9C11 16.2 11.3 8 13.1 1.4"/>
+    <path class="vein" d="M11.3 16.3C9.8 15.2 8 13.9 6.6 12"/>
+    <path class="vein" d="M11.4 15.9C13 15 14.8 13.8 16 12.2"/>
+    <path class="vein" d="M11.5 11.4C10.3 10.1 9.1 8.8 8.3 7.2"/>
+    <path class="vein" d="M11.7 11C13 10 14.2 8.8 15 7.4"/>
+    <path class="vein" d="M12 7C11.2 6.1 10.5 5.3 10 4.3"/>
+    <path class="vein" d="M12.2 6.6C13.2 5.9 13.9 5.1 14.4 4.1"/>
+  </svg>
+
+  <div class="grain"></div>
+
+  <div class="frame">
+    <p class="eyebrow" id="eyebrow">Ashesh Patel</p>
+    <h1 id="headline">iOS apps that think on the device <em>and stay out of the way.</em></h1>
+    <p class="foot"><span class="dot"></span><span id="foot">Swift · SwiftUI · Foundation Models · ARKit · Toronto</span></p>
+  </div>
+
+<script>
+  // Content comes from the query string so one template renders every card.
+  const q = new URLSearchParams(location.search);
+  if (q.get('eyebrow')) document.getElementById('eyebrow').innerHTML = q.get('eyebrow');
+  if (q.get('headline')) document.getElementById('headline').innerHTML = q.get('headline');
+  if (q.get('foot')) document.getElementById('foot').textContent = q.get('foot');
+  if (q.get('small')) document.getElementById('headline').classList.add('small');
+</script>
+</body>
+</html>

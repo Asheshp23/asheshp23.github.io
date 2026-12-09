@@ -20,6 +20,8 @@ npm run build
 
 `npm run dev` rebuilds on every save, and `npm run serve` puts the site on http://localhost:4321. The Tailwind theme, the vine styles and the print rules live in `src/input.css`.
 
+`npm run og` re-renders the link preview cards in `share/` from `src/og-card.html`, using headless Chrome so they get the real fonts. Run it after changing a card's words and commit the PNGs; nothing rebuilds them automatically.
+
 The `ashesh-patel.github.io/` folder holds one small page that forwards the repository's old project-page address to the root. Leave it in place while links to that address are still in circulation.
 
 ## Where this is going
