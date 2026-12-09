@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @source "../index.html";
 @source "../work/**/*.html";
+@source "../404.html";
 
 /* Emerald on zinc. The vine rail is the only place the accent runs at
    full strength; everything else sits at low alpha over zinc-950. */
@@ -11,6 +12,11 @@
 
   /* the width at which the vine rail appears */
   --breakpoint-vine: 54rem;
+
+  /* Secondary text. zinc-500 measured 4.12 against zinc-950, under the
+     4.5 WCAG AA needs for text this size; this is 5.45, and still a
+     clear step down from zinc-400 at 7.76. */
+  --color-muted: #858590;
 }
 
 @layer base {
@@ -172,14 +178,17 @@
     letter-spacing: 0.1em;
     text-transform: lowercase;
     white-space: nowrap;
-    color: var(--color-zinc-400);
-    opacity: 0.36;
-    transition: opacity 0.3s ease, color 0.3s ease;
+    /* Dimming these with opacity put them at 1.9 against the page, which
+       is unreadable for the only navigation there is. The resting state
+       is now a real colour that passes, and hover brightens it. */
+    color: var(--color-muted);
+    transition: color 0.3s ease;
   }
   .node:hover .leaf .blade,
   .node:focus-visible .leaf .blade { fill: color-mix(in oklab, var(--color-emerald-400) 28%, transparent); }
-  .node:hover .name { opacity: 1; }
-  .node[aria-current="true"] .name { opacity: 1; color: var(--color-emerald-400); }
+  .node:hover .name,
+  .node:focus-visible .name { color: var(--color-zinc-200); }
+  .node[aria-current="true"] .name { color: var(--color-emerald-400); }
 
   .bloom {
     position: absolute;
@@ -204,6 +213,13 @@
   .js .reveal.d2.in { transition-delay: 0.1s; }
   .js .reveal.d3.in { transition-delay: 0.15s; }
   .js .reveal.d4.in { transition-delay: 0.2s; }
+
+  /* ── the small-screen jump menu ───────────────────────────── */
+  #jump > summary::-webkit-details-marker { display: none; }
+  #jump > summary::marker { content: ""; }
+  #jump[open] > summary { border-color: color-mix(in oklab, var(--color-emerald-400) 45%, transparent); color: var(--color-emerald-400); }
+  #jump[open] .jump-chevron { transform: rotate(180deg); }
+  .jump-chevron { transition: transform 0.2s ease; }
 
   /* ── first-visit cue ──────────────────────────────────────── */
   .cue-drop {
@@ -241,18 +257,46 @@
 
 /* ── print: a plain one-page resume ─────────────────────────── */
 @media print {
-  @page { margin: 16mm; }
+  /* Printed, this is a resume, not a web page on paper: tighter type, no
+     ornament, and sections that will not split across a page break. */
+  @page { margin: 13mm; }
+  html { font-size: 9.6pt; }
+  body { line-height: 1.42 !important; }
   html, body { background: #fff !important; color: #18181b !important; }
-  #vine, #thread, #bar, #cue, .grain, .wash, .footer-dot { display: none !important; }
+  #vine, #thread, #bar, #jump, #cue, .grain, .wash, .footer-dot { display: none !important; }
+  /* On paper you are already holding it. */
+  #print-page, a[download] { display: none !important; }
   main { padding: 0 !important; }
-  .band { max-width: none !important; padding: 18px 0 !important; border-bottom: 1px solid #d4d4d8 !important; break-inside: avoid; }
+  /* Sections are far taller than a page, so keeping them whole only
+     pushed each one to a fresh sheet and left the previous one empty.
+     Cards hold together; sections are allowed to flow. */
+  .band { max-width: none !important; padding: 11px 0 !important; border-bottom: 1px solid #d4d4d8 !important; }
+  h2 { break-after: avoid; }
+  .print-head {
+    display: block !important;
+    margin-bottom: 10px;
+    padding-bottom: 9px;
+    border-bottom: 2px solid #18181b;
+    font-size: 8.6pt;
+    letter-spacing: 0.04em;
+    color: #3f3f46 !important;
+  }
+  .print-head b { display: block; margin-bottom: 2px; font-size: 15pt; font-weight: 600; letter-spacing: 0; color: #18181b !important; }
   .js .reveal, .js .reveal.in { opacity: 1 !important; transform: none !important; }
-  h1 { font-size: 30px !important; max-width: none !important; }
-  h2 { font-size: 20px !important; }
-  .card, .tile, .pkg-row, .pill { background: none !important; border: 1px solid #d4d4d8 !important; border-radius: 6px !important; break-inside: avoid; }
-  .card *, .tile *, .pkg-row, .lede, p { color: #3f3f46 !important; }
+  h1 { font-size: 23pt !important; max-width: none !important; margin-bottom: 8px !important; }
+  h2 { font-size: 13pt !important; margin-bottom: 7px !important; }
+  h3, .card-name { font-size: 10.5pt !important; }
+  .card, .tile, .pkg-row, .pill { background: none !important; border: 1px solid #d4d4d8 !important; border-radius: 5px !important; break-inside: avoid; padding: 9px 11px !important; }
+  .card *, .tile *, .pkg-row, .pill, .lede, p { color: #3f3f46 !important; }
+  .card p, .card li, .tile p { font-size: 8.4pt !important; line-height: 1.38 !important; }
+  .card ul { margin-bottom: 8px !important; gap: 2px !important; }
+  .card > div:first-of-type, .card h3 { margin-bottom: 4px !important; }
+  .lede { font-size: 10pt !important; max-width: none !important; }
   h1, h2, h3, strong, .card-name { color: #18181b !important; }
-  .work { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  .work { grid-template-columns: 1fr 1fr !important; gap: 7px !important; }
+  /* The scroll-reveal spacers and the big section gaps are screen rhythm. */
+  .band > * { margin-bottom: 7px !important; }
+  section[aria-label="Introduction"] .mb-\[30px\] { margin-bottom: 7px !important; }
   .card-link, .btn { border: 1px solid #d4d4d8 !important; background: none !important; color: #18181b !important; }
   .card-link::after, a.tile::after { content: attr(href); display: block; font-size: 8.5px; color: #71717a; word-break: break-all; }
   .card-link svg, .tile svg, .btn svg { display: none !important; }

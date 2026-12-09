@@ -19,7 +19,21 @@
 <meta property="og:image:alt" content="Ashesh Patel, iOS developer in Toronto. iOS apps that think on the device and stay out of the way." />
 <meta name="twitter:card" content="summary_large_image" />
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Crect width='24' height='26' fill='%2309090b'/%3E%3Cpath d='M12 24C4 18 3.5 8.5 12 2c8.5 6.5 8 16 0 22z' fill='rgba(52,211,153,0.18)' stroke='%2334d399' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cline x1='12' y1='3' x2='12' y2='23' stroke='%2334d399' stroke-width='1'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Crect width='24' height='26' fill='%2309090b'/%3E%3Cpath d='M11.9 20.9C8.2 18.4 4.2 14.6 4.9 9.9C5.6 5.4 10.6 3.2 13.1 1.4C14.6 4 17.9 8.4 17.6 13.2C17.1 17 14.6 19.6 11.9 20.9Z' fill='rgba(52,211,153,0.18)' stroke='%2334d399' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M11.9 20.9C11 16.2 11.3 8 13.1 1.4' stroke='%2334d399' stroke-width='0.8' fill='none'/%3E%3C/svg%3E" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ashesh Patel",
+  "jobTitle": "iOS Developer",
+  "url": "https://asheshp23.github.io/",
+  "email": "mailto:asheshp23@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA" },
+  "knowsAbout": ["Swift", "SwiftUI", "iOS development", "Apple Foundation Models", "on-device machine learning", "ARKit", "Swift Package Manager"],
+  "sameAs": ["https://github.com/Asheshp23", "https://linkedin.com/in/asheshp23"]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,8 +67,30 @@
 
 <div id="bar" class="pointer-events-none fixed inset-x-0 top-0 z-[8] flex items-center justify-between bg-[linear-gradient(180deg,rgba(9,9,11,0.97)_0%,rgba(9,9,11,0.86)_52%,rgba(9,9,11,0)_100%)] py-[22px] font-mono text-[10px] tracking-[0.12em] shell">
   <a id="bar-name" class="pointer-events-auto uppercase tracking-[0.22em] text-zinc-400" href="#hero">Ashesh Patel</a>
-  <span id="bar-growth" class="text-zinc-500 tabular-nums max-[420px]:hidden" aria-hidden="true">growth <b class="font-normal text-emerald-400">00</b>%</span>
+  <span id="bar-growth" class="hidden text-muted tabular-nums vine:inline" aria-hidden="true">growth <b class="font-normal text-emerald-400">00</b>%</span>
+
+  <!-- The vine is the navigation on a wide screen. Below that it is hidden,
+       so this is the only way to move around without scrolling the lot. -->
+  <details id="jump" class="pointer-events-auto relative vine:hidden">
+    <summary class="flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-emerald-400/25 px-[11px] py-[5px] uppercase tracking-[0.16em] text-zinc-400 transition hover:border-emerald-400/40 hover:text-emerald-400">
+      Sections
+      <svg class="jump-chevron" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5L6 7.5l3-3"/></svg>
+    </summary>
+    <nav class="absolute right-0 top-[calc(100%+9px)] flex w-[172px] flex-col gap-0.5 rounded-2xl border border-emerald-400/20 bg-zinc-950/95 p-2 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.9)] backdrop-blur" aria-label="Sections">
+      <a class="rounded-xl px-3 py-2 lowercase tracking-[0.1em] text-zinc-400 transition hover:bg-emerald-400/10 hover:text-emerald-400" href="#hero">intro</a>
+      <a class="rounded-xl px-3 py-2 lowercase tracking-[0.1em] text-zinc-400 transition hover:bg-emerald-400/10 hover:text-emerald-400" href="#projects">projects</a>
+      <a class="rounded-xl px-3 py-2 lowercase tracking-[0.1em] text-zinc-400 transition hover:bg-emerald-400/10 hover:text-emerald-400" href="#direction">direction</a>
+      <a class="rounded-xl px-3 py-2 lowercase tracking-[0.1em] text-zinc-400 transition hover:bg-emerald-400/10 hover:text-emerald-400" href="#tools">prompts</a>
+      <a class="rounded-xl px-3 py-2 lowercase tracking-[0.1em] text-zinc-400 transition hover:bg-emerald-400/10 hover:text-emerald-400" href="#skills">skills</a>
+      <a class="rounded-xl px-3 py-2 lowercase tracking-[0.1em] text-zinc-400 transition hover:bg-emerald-400/10 hover:text-emerald-400" href="#packages">packages</a>
+      <a class="rounded-xl px-3 py-2 lowercase tracking-[0.1em] text-zinc-400 transition hover:bg-emerald-400/10 hover:text-emerald-400" href="#contact">contact</a>
+    </nav>
+  </details>
 </div>
+
+<!-- Printed, the fixed bar is gone and with it the only place the name
+     appears above the fold. This replaces it on paper. -->
+<p class="print-head hidden"><b>Ashesh Patel</b>iOS Developer · Toronto, Canada · asheshp23@gmail.com · linkedin.com/in/asheshp23 · github.com/Asheshp23</p>
 
 <main id="main" class="relative z-[3] shell">
 
@@ -87,7 +123,7 @@
 
     <div id="cue" class="pointer-events-none mt-10 flex items-center gap-3 transition-opacity duration-500 vine:absolute vine:bottom-[34px] vine:left-0 vine:mt-0" aria-hidden="true">
       <span class="relative block h-px w-[46px] bg-gradient-to-r from-emerald-400/30 to-transparent"><i class="cue-drop"></i></span>
-      <span class="font-mono text-[10px] lowercase tracking-[0.2em] text-zinc-500">scroll to grow</span>
+      <span class="font-mono text-[10px] lowercase tracking-[0.2em] text-muted">scroll to grow</span>
     </div>
   </section>
 
@@ -95,13 +131,13 @@
   <section class="band scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="projects" data-node="projects" aria-label="Projects">
     <div class="reveal mb-6 flex flex-col items-start gap-1.5 vine:mb-[30px] vine:flex-row vine:items-baseline vine:justify-between vine:gap-5">
       <h2 class="display text-balance text-[clamp(27px,3.4vw,34px)] tracking-[-0.4px]">Projects</h2>
-      <span class="font-mono text-[10.5px] tabular-nums tracking-[0.1em] text-zinc-500 vine:whitespace-nowrap"><b class="font-normal text-amber-300">04</b> on the App Store · <b class="font-normal text-amber-300">03</b> in progress · <b class="font-normal text-amber-300">02</b> open source</span>
+      <span class="font-mono text-[10.5px] tabular-nums tracking-[0.1em] text-muted vine:whitespace-nowrap"><b class="font-normal text-amber-300">04</b> on the App Store · <b class="font-normal text-amber-300">03</b> in progress · <b class="font-normal text-amber-300">02</b> open source</span>
     </div>
 
     <div class="work grid grid-cols-1 gap-3.5 lg:grid-cols-2">
 
       <article class="card reveal relative flex flex-col rounded-[30px_5px_30px_5px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 pb-6 pt-[26px] transition hover:-translate-y-0.5 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08] vine:rounded-[40px_6px_40px_6px] vine:px-8 vine:pb-[26px] vine:pt-[30px]">
-        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-zinc-500 vine:right-[30px] vine:top-[26px]">01</span>
+        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-muted vine:right-[30px] vine:top-[26px]">01</span>
         <div class="mb-2.5 flex flex-wrap items-center gap-2 pr-[34px]">
           <h3 class="card-name display display-sm text-[22px] font-normal leading-tight tracking-[-0.3px]">Mindful Prism</h3>
           <span class="whitespace-nowrap rounded-full border border-amber-300/30 px-[9px] py-[3px] font-mono text-[9px] tracking-[0.09em] text-amber-300">App Store</span>
@@ -109,9 +145,9 @@
         </div>
         <p class="mb-[15px] text-[13.5px] leading-[1.72] text-zinc-400">Write down what is on your mind and read it back differently. Apple Intelligence does the work on the phone, so the writing never leaves it.</p>
         <ul class="mb-[22px] flex flex-col gap-1.5">
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Built on the FoundationModels framework, with no server behind it</li>
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Entries and the model both stay on the device</li>
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Made for the nights when your mind will not settle</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Built on the FoundationModels framework, with no server behind it</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Entries and the model both stay on the device</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Made for the nights when your mind will not settle</li>
         </ul>
         <div class="mt-auto flex flex-wrap gap-2">
           <a class="card-link inline-flex items-center gap-1.5 rounded-full bg-emerald-400 px-[15px] py-[7px] text-xs font-medium text-zinc-950 transition hover:bg-emerald-300" href="work/mindful-prism/">Read the case study <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></a>
@@ -120,16 +156,16 @@
       </article>
 
       <article class="card reveal d1 relative flex flex-col rounded-[5px_30px_5px_30px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 pb-6 pt-[26px] transition hover:-translate-y-0.5 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08] vine:rounded-[6px_40px_6px_40px] vine:px-8 vine:pb-[26px] vine:pt-[30px]">
-        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-zinc-500 vine:right-[30px] vine:top-[26px]">02</span>
+        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-muted vine:right-[30px] vine:top-[26px]">02</span>
         <div class="mb-2.5 flex flex-wrap items-center gap-2 pr-[34px]">
           <h3 class="card-name display display-sm text-[22px] font-normal leading-tight tracking-[-0.3px]">Respire</h3>
           <span class="whitespace-nowrap rounded-full border border-emerald-400/15 px-[9px] py-[3px] font-mono text-[9px] tracking-[0.09em] text-zinc-400">in progress</span>
         </div>
         <p class="mb-[15px] text-[13.5px] leading-[1.72] text-zinc-400">Breathwork that reads the room before it speaks. The spoken opening of each session is written on the phone, from the time of day, the weather, and the pulse it just measured.</p>
         <ul class="mb-[22px] flex flex-col gap-1.5">
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Guided generation with <code class="font-mono text-[0.92em] text-emerald-400">@Generable</code> types, so each line of the opening has one job</li>
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Pulse read from the camera with a PPG pipeline, processed on the device</li>
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Falls back to written openings when the model is unavailable, so a session never fails to start</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Guided generation with <code class="font-mono text-[0.92em] text-emerald-400">@Generable</code> types, so each line of the opening has one job</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Pulse read from the camera with a PPG pipeline, processed on the device</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Falls back to written openings when the model is unavailable, so a session never fails to start</li>
         </ul>
         <div class="mt-auto flex flex-wrap gap-2">
           <a class="card-link inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 px-[15px] py-[7px] text-xs text-emerald-400 transition hover:border-emerald-400/40 hover:bg-emerald-400/10" href="https://github.com/Asheshp23/Respire" target="_blank" rel="noopener">GitHub <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
@@ -137,15 +173,15 @@
       </article>
 
       <article class="card reveal relative flex flex-col rounded-[30px_5px_30px_5px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 pb-6 pt-[26px] transition hover:-translate-y-0.5 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08] vine:rounded-[40px_6px_40px_6px] vine:px-8 vine:pb-[26px] vine:pt-[30px]">
-        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-zinc-500 vine:right-[30px] vine:top-[26px]">03</span>
+        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-muted vine:right-[30px] vine:top-[26px]">03</span>
         <div class="mb-2.5 flex flex-wrap items-center gap-2 pr-[34px]">
           <h3 class="card-name display display-sm text-[22px] font-normal leading-tight tracking-[-0.3px]">Deveron Field Ops</h3>
           <span class="whitespace-nowrap rounded-full border border-amber-300/30 px-[9px] py-[3px] font-mono text-[9px] tracking-[0.09em] text-amber-300">App Store</span>
         </div>
         <p class="mb-[15px] text-[13.5px] leading-[1.72] text-zinc-400">Field management for agriculture, used across 500+ farms, with mapping and data collection for crews working the fields.</p>
         <ul class="mb-[22px] flex flex-col gap-1.5">
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">MapKit integration and custom Swift packages for the field tools</li>
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Cut build times by 30% by reworking the dependency graph</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">MapKit integration and custom Swift packages for the field tools</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Cut build times by 30% by reworking the dependency graph</li>
         </ul>
         <div class="mt-auto flex flex-wrap gap-2">
           <a class="card-link inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 px-[15px] py-[7px] text-xs text-emerald-400 transition hover:border-emerald-400/40 hover:bg-emerald-400/10" href="https://apps.apple.com/us/app/deveron-field-ops/id1589186774" target="_blank" rel="noopener">App Store <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
@@ -153,15 +189,15 @@
       </article>
 
       <article class="card reveal d1 relative flex flex-col rounded-[5px_30px_5px_30px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 pb-6 pt-[26px] transition hover:-translate-y-0.5 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08] vine:rounded-[6px_40px_6px_40px] vine:px-8 vine:pb-[26px] vine:pt-[30px]">
-        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-zinc-500 vine:right-[30px] vine:top-[26px]">04</span>
+        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-muted vine:right-[30px] vine:top-[26px]">04</span>
         <div class="mb-2.5 flex flex-wrap items-center gap-2 pr-[34px]">
           <h3 class="card-name display display-sm text-[22px] font-normal leading-tight tracking-[-0.3px]">Deveron Lab Ops</h3>
           <span class="whitespace-nowrap rounded-full border border-amber-300/30 px-[9px] py-[3px] font-mono text-[9px] tracking-[0.09em] text-amber-300">App Store</span>
         </div>
         <p class="mb-[15px] text-[13.5px] leading-[1.72] text-zinc-400">Lab workflow management for agricultural testing facilities, with results that sync as they are entered.</p>
         <ul class="mb-[22px] flex flex-col gap-1.5">
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">REST API integration and live data sync between lab and field</li>
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Automated test pipeline run before each release</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">REST API integration and live data sync between lab and field</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Automated test pipeline run before each release</li>
         </ul>
         <div class="mt-auto flex flex-wrap gap-2">
           <a class="card-link inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 px-[15px] py-[7px] text-xs text-emerald-400 transition hover:border-emerald-400/40 hover:bg-emerald-400/10" href="https://apps.apple.com/us/app/deveron-lab-ops/id1600213314" target="_blank" rel="noopener">App Store <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
@@ -169,41 +205,41 @@
       </article>
 
       <article class="card reveal relative flex flex-col rounded-[30px_5px_30px_5px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 pb-6 pt-[26px] transition hover:-translate-y-0.5 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08] vine:rounded-[40px_6px_40px_6px] vine:px-8 vine:pb-[26px] vine:pt-[30px]">
-        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-zinc-500 vine:right-[30px] vine:top-[26px]">05</span>
+        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-muted vine:right-[30px] vine:top-[26px]">05</span>
         <div class="mb-2.5 flex flex-wrap items-center gap-2 pr-[34px]">
           <h3 class="card-name display display-sm text-[22px] font-normal leading-tight tracking-[-0.3px]">Routefy</h3>
           <span class="whitespace-nowrap rounded-full border border-emerald-400/15 px-[9px] py-[3px] font-mono text-[9px] tracking-[0.09em] text-zinc-400">in progress</span>
         </div>
         <p class="mb-[15px] text-[13.5px] leading-[1.72] text-zinc-400">Route planner for care workers. It builds the day around the hours a client can actually be visited, then orders the stops by the travel between them.</p>
         <ul class="mb-[22px] flex flex-col gap-1.5">
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">MapKit routing bounded by each client's working-hour windows</li>
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Planner drops a day that cannot be served rather than proposing one that fails</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">MapKit routing bounded by each client's working-hour windows</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Planner drops a day that cannot be served rather than proposing one that fails</li>
         </ul>
       </article>
 
       <article class="card reveal d1 relative flex flex-col rounded-[5px_30px_5px_30px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 pb-6 pt-[26px] transition hover:-translate-y-0.5 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08] vine:rounded-[6px_40px_6px_40px] vine:px-8 vine:pb-[26px] vine:pt-[30px]">
-        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-zinc-500 vine:right-[30px] vine:top-[26px]">06</span>
+        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-muted vine:right-[30px] vine:top-[26px]">06</span>
         <div class="mb-2.5 flex flex-wrap items-center gap-2 pr-[34px]">
           <h3 class="card-name display display-sm text-[22px] font-normal leading-tight tracking-[-0.3px]">PickleRef AR</h3>
           <span class="whitespace-nowrap rounded-full border border-emerald-400/15 px-[9px] py-[3px] font-mono text-[9px] tracking-[0.09em] text-zinc-400">prototype</span>
         </div>
         <p class="mb-[15px] text-[13.5px] leading-[1.72] text-zinc-400">Line calling for pickleball through the camera. It finds the net, holds the court in place, and follows the ball against it.</p>
         <ul class="mb-[22px] flex flex-col gap-1.5">
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">ARKit world tracking with RealityKit for the court overlay</li>
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Ball detection running against the live camera feed</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">ARKit world tracking with RealityKit for the court overlay</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Ball detection running against the live camera feed</li>
         </ul>
       </article>
 
       <article class="card reveal relative flex flex-col rounded-[30px_5px_30px_5px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 pb-6 pt-[26px] transition hover:-translate-y-0.5 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08] vine:rounded-[40px_6px_40px_6px] vine:px-8 vine:pb-[26px] vine:pt-[30px]">
-        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-zinc-500 vine:right-[30px] vine:top-[26px]">07</span>
+        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-muted vine:right-[30px] vine:top-[26px]">07</span>
         <div class="mb-2.5 flex flex-wrap items-center gap-2 pr-[34px]">
           <h3 class="card-name display display-sm text-[22px] font-normal leading-tight tracking-[-0.3px]">WiDonate</h3>
           <span class="whitespace-nowrap rounded-full border border-amber-300/30 px-[9px] py-[3px] font-mono text-[9px] tracking-[0.09em] text-amber-300">App Store</span>
         </div>
         <p class="mb-[15px] text-[13.5px] leading-[1.72] text-zinc-400">Round-up giving. Each purchase rounds up and the difference goes to a nonprofit or an athletic program.</p>
         <ul class="mb-[22px] flex flex-col gap-1.5">
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Payment integration built for small, repeated donations</li>
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Setup and giving kept to a few taps</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Payment integration built for small, repeated donations</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Setup and giving kept to a few taps</li>
         </ul>
         <div class="mt-auto flex flex-wrap gap-2">
           <a class="card-link inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 px-[15px] py-[7px] text-xs text-emerald-400 transition hover:border-emerald-400/40 hover:bg-emerald-400/10" href="https://apps.apple.com/us/app/widonate/id6752963961" target="_blank" rel="noopener">App Store <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
@@ -211,15 +247,15 @@
       </article>
 
       <article class="card reveal d1 relative flex flex-col rounded-[5px_30px_5px_30px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 pb-6 pt-[26px] transition hover:-translate-y-0.5 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08] vine:rounded-[6px_40px_6px_40px] vine:px-8 vine:pb-[26px] vine:pt-[30px]">
-        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-zinc-500 vine:right-[30px] vine:top-[26px]">08</span>
+        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-muted vine:right-[30px] vine:top-[26px]">08</span>
         <div class="mb-2.5 flex flex-wrap items-center gap-2 pr-[34px]">
           <h3 class="card-name display display-sm text-[22px] font-normal leading-tight tracking-[-0.3px]">JournalAI &amp; JournalAnalyzer</h3>
           <span class="whitespace-nowrap rounded-full border border-emerald-400/30 px-[9px] py-[3px] font-mono text-[9px] tracking-[0.09em] text-emerald-400">open source</span>
         </div>
         <p class="mb-[15px] text-[13.5px] leading-[1.72] text-zinc-400">Journaling with the analysis running locally. Entries are read by a model on the phone and are never uploaded.</p>
         <ul class="mb-[22px] flex flex-col gap-1.5">
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Local model inference, with no account and no sync</li>
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Mood summaries and entry rewriting computed on the device</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Local model inference, with no account and no sync</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Mood summaries and entry rewriting computed on the device</li>
         </ul>
         <div class="mt-auto flex flex-wrap gap-2">
           <a class="card-link inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 px-[15px] py-[7px] text-xs text-emerald-400 transition hover:border-emerald-400/40 hover:bg-emerald-400/10" href="https://github.com/Asheshp23/JournalAI" target="_blank" rel="noopener">JournalAI <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
@@ -228,15 +264,15 @@
       </article>
 
       <article class="card reveal relative flex flex-col rounded-[30px_5px_30px_5px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 pb-6 pt-[26px] transition hover:-translate-y-0.5 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08] vine:rounded-[40px_6px_40px_6px] vine:px-8 vine:pb-[26px] vine:pt-[30px]">
-        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-zinc-500 vine:right-[30px] vine:top-[26px]">09</span>
+        <span class="absolute right-6 top-[22px] font-mono text-[10px] tabular-nums tracking-[0.16em] text-muted vine:right-[30px] vine:top-[26px]">09</span>
         <div class="mb-2.5 flex flex-wrap items-center gap-2 pr-[34px]">
           <h3 class="card-name display display-sm text-[22px] font-normal leading-tight tracking-[-0.3px]">HearingTestApp</h3>
           <span class="whitespace-nowrap rounded-full border border-emerald-400/30 px-[9px] py-[3px] font-mono text-[9px] tracking-[0.09em] text-emerald-400">open source</span>
         </div>
         <p class="mb-[15px] text-[13.5px] leading-[1.72] text-zinc-400">Audiometry for healthcare professionals. Plays calibrated tones and records the threshold at which each one is heard.</p>
         <ul class="mb-[22px] flex flex-col gap-1.5">
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Tones generated and measured with AVAudioEngine</li>
-          <li class="relative pl-[18px] text-[12.5px] text-zinc-500 before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Frequency response calibrated for clinical use</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Tones generated and measured with AVAudioEngine</li>
+          <li class="relative pl-[18px] text-[12.5px] text-muted before:absolute before:left-0 before:top-[7px] before:h-1.5 before:w-1.5 before:rounded-[60%_0_60%_0] before:bg-emerald-500 before:content-['']">Frequency response calibrated for clinical use</li>
         </ul>
         <div class="mt-auto flex flex-wrap gap-2">
           <a class="card-link inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 px-[15px] py-[7px] text-xs text-emerald-400 transition hover:border-emerald-400/40 hover:bg-emerald-400/10" href="https://github.com/Asheshp23/Hearing-Test-App" target="_blank" rel="noopener">GitHub <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></a>
@@ -250,24 +286,24 @@
   <section class="band scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="direction" data-node="direction" aria-label="Where this is going">
     <div class="reveal mb-6 flex flex-col items-start gap-1.5 vine:mb-[30px] vine:flex-row vine:items-baseline vine:justify-between vine:gap-5">
       <h2 class="display text-balance text-[clamp(27px,3.4vw,34px)] tracking-[-0.4px]">Where this is going</h2>
-      <span class="font-mono text-[10.5px] tracking-[0.1em] text-zinc-500 vine:whitespace-nowrap">three bets</span>
+      <span class="font-mono text-[10.5px] tracking-[0.1em] text-muted vine:whitespace-nowrap">three bets</span>
     </div>
     <p class="reveal d1 mb-[26px] max-w-[62ch] text-[14.5px] leading-[1.76] text-zinc-400">The industry is pointing at agents, on-device models and spatial computing. I take one up when it makes an app <strong class="font-medium text-zinc-200">quieter, more private, or less work to use</strong>, and leave it alone when it only makes the app newer. Everything below is either in a shipped app or in code I am writing now.</p>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <div class="tile reveal flex flex-col gap-1.5 rounded-[26px_4px_26px_4px] border border-emerald-400/15 bg-emerald-400/[0.045] px-[22px] py-5">
         <div class="mb-3 font-mono text-[9.5px] lowercase tracking-[0.1em] text-amber-300">shipping</div>
         <div class="text-[13.5px] font-medium">Intelligence that stays on the phone</div>
-        <div class="text-xs text-zinc-500">Foundation Models with typed output through <code class="font-mono text-[0.92em] text-emerald-400">@Generable</code>, an availability check before every call, and a written fallback for every generated line. In Mindful Prism and Respire today.</div>
+        <div class="text-xs text-muted">Foundation Models with typed output through <code class="font-mono text-[0.92em] text-emerald-400">@Generable</code>, an availability check before every call, and a written fallback for every generated line. In Mindful Prism and Respire today.</div>
       </div>
       <div class="tile reveal d1 flex flex-col gap-1.5 rounded-[4px_26px_4px_26px] border border-emerald-400/15 bg-emerald-400/[0.045] px-[22px] py-5">
         <div class="mb-3 font-mono text-[9.5px] lowercase tracking-[0.1em] text-amber-300">adopting</div>
         <div class="text-[13.5px] font-medium">Apps an agent can operate</div>
-        <div class="text-xs text-zinc-500">App Intents and entities, so what an app can do is addressable by Siri, by Spotlight, and by whatever assistant layer lands next, rather than being reachable only by tapping through the UI.</div>
+        <div class="text-xs text-muted">App Intents and entities, so what an app can do is addressable by Siri, by Spotlight, and by whatever assistant layer lands next, rather than being reachable only by tapping through the UI.</div>
       </div>
       <div class="tile reveal d2 flex flex-col gap-1.5 rounded-[26px_4px_26px_4px] border border-emerald-400/15 bg-emerald-400/[0.045] px-[22px] py-5">
         <div class="mb-3 font-mono text-[9.5px] lowercase tracking-[0.1em] text-amber-300">prototyping</div>
         <div class="text-[13.5px] font-medium">Sensors and the room around you</div>
-        <div class="text-xs text-zinc-500">ARKit and RealityKit for holding a model against the real world, and camera signal processing such as the PPG pulse pipeline that reads a heartbeat without a watch.</div>
+        <div class="text-xs text-muted">ARKit and RealityKit for holding a model against the real world, and camera signal processing such as the PPG pulse pipeline that reads a heartbeat without a watch.</div>
       </div>
     </div>
   </section>
@@ -276,20 +312,20 @@
   <section class="band scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="tools" data-node="prompts" aria-label="AI prompt tools">
     <div class="reveal mb-6 flex flex-col items-start gap-1.5 vine:mb-[30px] vine:flex-row vine:items-baseline vine:justify-between vine:gap-5">
       <h2 class="display text-balance text-[clamp(27px,3.4vw,34px)] tracking-[-0.4px]">AI prompt tools</h2>
-      <span class="font-mono text-[10.5px] tracking-[0.1em] text-zinc-500 vine:whitespace-nowrap">gudprompt</span>
+      <span class="font-mono text-[10.5px] tracking-[0.1em] text-muted vine:whitespace-nowrap">gudprompt</span>
     </div>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <a class="tile reveal flex flex-col gap-1.5 rounded-[26px_4px_26px_4px] border border-emerald-400/15 bg-emerald-400/[0.045] px-[22px] py-5 transition hover:-translate-y-0.5 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08]" href="https://gudprompt.com/c/swiftassist-ios-developer-s-ai-12009140" target="_blank" rel="noopener">
         <span class="flex items-center gap-[7px] text-[13.5px] font-medium">SwiftPromptKit <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></span>
-        <span class="text-xs text-zinc-500">Prompts for generating Swift, written for iOS developers</span>
+        <span class="text-xs text-muted">Prompts for generating Swift, written for iOS developers</span>
       </a>
       <a class="tile reveal d1 flex flex-col gap-1.5 rounded-[4px_26px_4px_26px] border border-emerald-400/15 bg-emerald-400/[0.045] px-[22px] py-5 transition hover:-translate-y-0.5 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08]" href="https://gudprompt.com/c/prompts-for-meditation-92835967" target="_blank" rel="noopener">
         <span class="flex items-center gap-[7px] text-[13.5px] font-medium">Guided Meditation <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></span>
-        <span class="text-xs text-zinc-500">Mindfulness and meditation prompt collection</span>
+        <span class="text-xs text-muted">Mindfulness and meditation prompt collection</span>
       </a>
       <a class="tile reveal d2 flex flex-col gap-1.5 rounded-[26px_4px_26px_4px] border border-emerald-400/15 bg-emerald-400/[0.045] px-[22px] py-5 transition hover:-translate-y-0.5 hover:border-emerald-400/30 hover:bg-emerald-400/[0.08]" href="https://gudprompt.com/c/breath-work-exercises-44565957" target="_blank" rel="noopener">
         <span class="flex items-center gap-[7px] text-[13.5px] font-medium">Breath Work Essentials <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5v5.5"/></svg></span>
-        <span class="text-xs text-zinc-500">Stress relief and breathwork exercise prompts</span>
+        <span class="text-xs text-muted">Stress relief and breathwork exercise prompts</span>
       </a>
     </div>
   </section>
@@ -298,7 +334,7 @@
   <section class="band scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="skills" data-node="skills" aria-label="Technical skills">
     <div class="reveal mb-6 flex flex-col items-start gap-1.5 vine:mb-[30px] vine:flex-row vine:items-baseline vine:justify-between vine:gap-5">
       <h2 class="display text-balance text-[clamp(27px,3.4vw,34px)] tracking-[-0.4px]">Technical skills</h2>
-      <span class="font-mono text-[10.5px] tracking-[0.1em] text-zinc-500 vine:whitespace-nowrap">six areas</span>
+      <span class="font-mono text-[10.5px] tracking-[0.1em] text-muted vine:whitespace-nowrap">six areas</span>
     </div>
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <div class="tile reveal flex flex-col gap-1.5 rounded-[26px_4px_26px_4px] border border-emerald-400/15 bg-emerald-400/[0.045] px-[22px] py-5">
@@ -344,12 +380,12 @@
   <section class="band scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="packages" data-node="packages" aria-label="Enterprise Swift packages">
     <div class="reveal mb-6 flex flex-col items-start gap-1.5 vine:mb-[30px] vine:flex-row vine:items-baseline vine:justify-between vine:gap-5">
       <h2 class="display text-balance text-[clamp(27px,3.4vw,34px)] tracking-[-0.4px]">Enterprise Swift packages</h2>
-      <span class="font-mono text-[10.5px] tracking-[0.1em] text-zinc-500 vine:whitespace-nowrap">internal</span>
+      <span class="font-mono text-[10.5px] tracking-[0.1em] text-muted vine:whitespace-nowrap">internal</span>
     </div>
     <div class="flex flex-col gap-2">
-      <div class="pkg-row reveal rounded-[22px_4px_22px_4px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 py-[18px] text-[13px] text-zinc-400 transition hover:border-emerald-400/30 hover:bg-emerald-400/[0.08]"><strong class="font-medium text-zinc-200">OAuth 2.0 Salesforce wrapper</strong> <span class="text-zinc-500">· authentication and token refresh for Salesforce integration</span></div>
-      <div class="pkg-row reveal d1 rounded-[4px_22px_4px_22px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 py-[18px] text-[13px] text-zinc-400 transition hover:border-emerald-400/30 hover:bg-emerald-400/[0.08]"><strong class="font-medium text-zinc-200">REST networking layer</strong> <span class="text-zinc-500">· API client with structured error handling and retry logic</span></div>
-      <div class="pkg-row reveal d2 rounded-[22px_4px_22px_4px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 py-[18px] text-[13px] text-zinc-400 transition hover:border-emerald-400/30 hover:bg-emerald-400/[0.08]"><strong class="font-medium text-zinc-200">MapKit utilities</strong> <span class="text-zinc-500">· location helpers and annotation management for field apps</span></div>
+      <div class="pkg-row reveal rounded-[22px_4px_22px_4px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 py-[18px] text-[13px] text-zinc-400 transition hover:border-emerald-400/30 hover:bg-emerald-400/[0.08]"><strong class="font-medium text-zinc-200">OAuth 2.0 Salesforce wrapper</strong> <span class="text-muted">· authentication and token refresh for Salesforce integration</span></div>
+      <div class="pkg-row reveal d1 rounded-[4px_22px_4px_22px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 py-[18px] text-[13px] text-zinc-400 transition hover:border-emerald-400/30 hover:bg-emerald-400/[0.08]"><strong class="font-medium text-zinc-200">REST networking layer</strong> <span class="text-muted">· API client with structured error handling and retry logic</span></div>
+      <div class="pkg-row reveal d2 rounded-[22px_4px_22px_4px] border border-emerald-400/15 bg-emerald-400/[0.045] px-6 py-[18px] text-[13px] text-zinc-400 transition hover:border-emerald-400/30 hover:bg-emerald-400/[0.08]"><strong class="font-medium text-zinc-200">MapKit utilities</strong> <span class="text-muted">· location helpers and annotation management for field apps</span></div>
     </div>
   </section>
 
@@ -361,12 +397,17 @@
       <a href="mailto:asheshp23@gmail.com" class="btn inline-flex items-center gap-2 rounded-full bg-emerald-400 px-[22px] py-[11px] text-[13px] font-medium text-zinc-950 transition hover:-translate-y-px hover:bg-emerald-300">asheshp23@gmail.com</a>
       <a href="https://linkedin.com/in/asheshp23" target="_blank" rel="noopener" class="btn inline-flex items-center gap-2 rounded-full border border-emerald-400/15 px-[22px] py-[11px] text-[13px] font-medium text-zinc-400 transition hover:-translate-y-px hover:border-emerald-400/30 hover:text-zinc-200">LinkedIn</a>
       <a href="https://github.com/Asheshp23" target="_blank" rel="noopener" class="btn inline-flex items-center gap-2 rounded-full border border-emerald-400/15 px-[22px] py-[11px] text-[13px] font-medium text-zinc-400 transition hover:-translate-y-px hover:border-emerald-400/30 hover:text-zinc-200">GitHub</a>
+      <a href="ashesh-patel-resume.pdf" class="btn inline-flex items-center gap-2 rounded-full border border-emerald-400/15 px-[22px] py-[11px] text-[13px] font-medium text-zinc-400 transition hover:-translate-y-px hover:border-emerald-400/30 hover:text-zinc-200" download>
+        Resume
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 1.5v7M3.2 5.8L6 8.6l2.8-2.8M2 10.5h8"/></svg>
+      </a>
     </div>
+    <p class="mt-5 text-[12.5px] text-muted">The resume is this page, printed. <button type="button" id="print-page" class="rounded underline decoration-emerald-400/40 underline-offset-2 transition hover:text-emerald-400">Print it yourself</button> for the current version.</p>
   </section>
 
 </main>
 
-<footer class="relative z-[3] flex flex-wrap items-center gap-2.5 pb-[46px] pt-[30px] font-mono text-[10px] tracking-[0.12em] text-zinc-500 shell">
+<footer class="relative z-[3] flex flex-wrap items-center gap-2.5 pb-[46px] pt-[30px] font-mono text-[10px] tracking-[0.12em] text-muted shell">
   <span class="footer-dot h-[5px] w-[5px] rounded-[60%_0_60%_0] bg-emerald-500" aria-hidden="true"></span>
   <span>Ashesh Patel · Toronto, Canada · <a class="transition hover:text-emerald-400" href="mailto:asheshp23@gmail.com">asheshp23@gmail.com</a></span>
 </footer>
@@ -565,6 +606,20 @@
 
   place();
   draw();
+
+  /* ── the small-screen jump menu ──────────────────────────── */
+  /* The menu works without any of this: <details> opens and the links
+     jump. This only closes it again, which markup alone cannot do. */
+  const printBtn = $('#print-page');
+  if (printBtn) printBtn.addEventListener('click', () => print());
+
+  const jump = $('#jump');
+  if (jump) {
+    const shut = () => jump.removeAttribute('open');
+    jump.querySelectorAll('a').forEach(a => a.addEventListener('click', shut));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && jump.open) { shut(); jump.querySelector('summary').focus(); } });
+    addEventListener('pointerdown', e => { if (jump.open && !jump.contains(e.target)) shut(); });
+  }
 })();
 </script>
 </body>
