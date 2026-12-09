@@ -32,7 +32,7 @@
 <div class="wash pointer-events-none fixed -bottom-[260px] -right-[180px] z-0 h-[700px] w-[620px] rounded-full bg-amber-900 opacity-20 blur-[110px] will-change-transform" data-drift="-0.22"></div>
 
 <!-- the vine: navigation, scroll progress and signature in one -->
-<nav id="vine" class="pointer-events-none fixed bottom-[26px] left-0 top-[74px] z-[4] hidden w-[104px] vine:block xl:w-[132px]" aria-label="Sections">
+<nav id="vine" class="pointer-events-none fixed bottom-[26px] top-[74px] z-[4] hidden w-[104px] vine:block xl:w-[132px]" aria-label="Sections">
   <svg class="stem-svg absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 100 1080" preserveAspectRatio="none" aria-hidden="true">
     <path class="stem-ghost"
           d="M50 1000 C 33 908, 67 828, 50 736 C 33 644, 67 566, 50 474 C 34 384, 65 306, 50 214 C 37 134, 61 74, 53 30" />
@@ -47,15 +47,15 @@
 <!-- the rail's stand-in on a phone -->
 <div id="thread" class="fixed left-0 top-0 z-[7] h-0 w-[2px] bg-gradient-to-b from-emerald-600 to-emerald-400 vine:hidden" aria-hidden="true"></div>
 
-<div id="bar" class="pointer-events-none fixed inset-x-0 top-0 z-[8] flex items-center justify-between bg-[linear-gradient(180deg,rgba(9,9,11,0.97)_0%,rgba(9,9,11,0.86)_52%,rgba(9,9,11,0)_100%)] px-6 py-[22px] font-mono text-[10px] tracking-[0.12em] vine:pl-[162px] vine:pr-10 xl:pl-[190px] xl:pr-14">
+<div id="bar" class="pointer-events-none fixed inset-x-0 top-0 z-[8] flex items-center justify-between bg-[linear-gradient(180deg,rgba(9,9,11,0.97)_0%,rgba(9,9,11,0.86)_52%,rgba(9,9,11,0)_100%)] py-[22px] font-mono text-[10px] tracking-[0.12em] shell">
   <a id="bar-name" class="pointer-events-auto uppercase tracking-[0.22em] text-zinc-400" href="#hero">Ashesh Patel</a>
   <span id="bar-growth" class="text-zinc-500 tabular-nums max-[420px]:hidden" aria-hidden="true">growth <b class="font-normal text-emerald-400">00</b>%</span>
 </div>
 
-<main id="main" class="relative z-[3] px-6 vine:pl-[162px] vine:pr-10 xl:pl-[190px] xl:pr-14">
+<main id="main" class="relative z-[3] shell">
 
   <!-- 01 · intro -->
-  <section class="band relative max-w-[820px] scroll-mt-[72px] border-b border-emerald-400/10 pb-[92px] pt-[118px] vine:pb-[118px] vine:pt-[152px]" id="hero" data-node="intro" aria-label="Introduction">
+  <section class="band relative scroll-mt-[72px] border-b border-emerald-400/10 pb-[92px] pt-[118px] vine:pb-[118px] vine:pt-[152px]" id="hero" data-node="intro" aria-label="Introduction">
     <p class="reveal mb-[30px] inline-flex items-center gap-[10px] font-mono text-[10px] tracking-[0.14em] text-amber-300">iOS developer · Toronto</p>
     <h1 class="reveal d1 display display-lg mb-[26px] max-w-[15ch] text-balance text-[clamp(34px,6.4vw,68px)] leading-[1.06] tracking-[-1.4px]">iOS apps that think on the device <em class="italic text-emerald-400">and stay out of the way.</em></h1>
     <p class="lede reveal d2 mb-[30px] max-w-[54ch] text-[15.5px] leading-[1.78] text-zinc-400">Enterprise work in healthcare and agriculture, used by hundreds of professionals every day. The newer work runs its intelligence locally: Apple's Foundation Models, guided generation, sensor data that never leaves the phone.</p>
@@ -88,7 +88,7 @@
   </section>
 
   <!-- 02 · projects -->
-  <section class="band max-w-[820px] scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="projects" data-node="projects" aria-label="Projects">
+  <section class="band scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="projects" data-node="projects" aria-label="Projects">
     <div class="reveal mb-6 flex flex-col items-start gap-1.5 vine:mb-[30px] vine:flex-row vine:items-baseline vine:justify-between vine:gap-5">
       <h2 class="display text-balance text-[clamp(27px,3.4vw,34px)] tracking-[-0.4px]">Projects</h2>
       <span class="font-mono text-[10.5px] tabular-nums tracking-[0.1em] text-zinc-500 vine:whitespace-nowrap"><b class="font-normal text-amber-300">04</b> on the App Store · <b class="font-normal text-amber-300">03</b> in progress · <b class="font-normal text-amber-300">02</b> open source</span>
@@ -242,7 +242,7 @@
   </section>
 
   <!-- 03 · direction -->
-  <section class="band max-w-[820px] scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="direction" data-node="direction" aria-label="Where this is going">
+  <section class="band scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="direction" data-node="direction" aria-label="Where this is going">
     <div class="reveal mb-6 flex flex-col items-start gap-1.5 vine:mb-[30px] vine:flex-row vine:items-baseline vine:justify-between vine:gap-5">
       <h2 class="display text-balance text-[clamp(27px,3.4vw,34px)] tracking-[-0.4px]">Where this is going</h2>
       <span class="font-mono text-[10.5px] tracking-[0.1em] text-zinc-500 vine:whitespace-nowrap">three bets</span>
@@ -268,7 +268,7 @@
   </section>
 
   <!-- 04 · prompts -->
-  <section class="band max-w-[820px] scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="tools" data-node="prompts" aria-label="AI prompt tools">
+  <section class="band scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="tools" data-node="prompts" aria-label="AI prompt tools">
     <div class="reveal mb-6 flex flex-col items-start gap-1.5 vine:mb-[30px] vine:flex-row vine:items-baseline vine:justify-between vine:gap-5">
       <h2 class="display text-balance text-[clamp(27px,3.4vw,34px)] tracking-[-0.4px]">AI prompt tools</h2>
       <span class="font-mono text-[10.5px] tracking-[0.1em] text-zinc-500 vine:whitespace-nowrap">gudprompt</span>
@@ -290,7 +290,7 @@
   </section>
 
   <!-- 05 · skills -->
-  <section class="band max-w-[820px] scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="skills" data-node="skills" aria-label="Technical skills">
+  <section class="band scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="skills" data-node="skills" aria-label="Technical skills">
     <div class="reveal mb-6 flex flex-col items-start gap-1.5 vine:mb-[30px] vine:flex-row vine:items-baseline vine:justify-between vine:gap-5">
       <h2 class="display text-balance text-[clamp(27px,3.4vw,34px)] tracking-[-0.4px]">Technical skills</h2>
       <span class="font-mono text-[10.5px] tracking-[0.1em] text-zinc-500 vine:whitespace-nowrap">six areas</span>
@@ -336,7 +336,7 @@
   </section>
 
   <!-- 06 · packages -->
-  <section class="band max-w-[820px] scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="packages" data-node="packages" aria-label="Enterprise Swift packages">
+  <section class="band scroll-mt-[72px] border-b border-emerald-400/10 py-[76px] vine:py-[104px]" id="packages" data-node="packages" aria-label="Enterprise Swift packages">
     <div class="reveal mb-6 flex flex-col items-start gap-1.5 vine:mb-[30px] vine:flex-row vine:items-baseline vine:justify-between vine:gap-5">
       <h2 class="display text-balance text-[clamp(27px,3.4vw,34px)] tracking-[-0.4px]">Enterprise Swift packages</h2>
       <span class="font-mono text-[10.5px] tracking-[0.1em] text-zinc-500 vine:whitespace-nowrap">internal</span>
@@ -349,7 +349,7 @@
   </section>
 
   <!-- 07 · contact -->
-  <section class="band max-w-[820px] scroll-mt-[72px] pb-[72px] pt-[76px] vine:pt-[104px]" id="contact" data-node="contact" aria-label="Contact">
+  <section class="band scroll-mt-[72px] pb-[72px] pt-[76px] vine:pt-[104px]" id="contact" data-node="contact" aria-label="Contact">
     <h2 class="reveal display display-lg mb-[18px] text-[clamp(34px,5.4vw,56px)] leading-[1.08] tracking-[-1.2px]">Let's build something<br><em class="italic text-rose-300">worth tending.</em></h2>
     <p class="reveal d1 mb-8 max-w-[46ch] text-[14.5px] text-zinc-400">Open to iOS roles and contract work, and most interested in apps that have to stay private, work offline, or both.</p>
     <div class="reveal d2 flex flex-wrap gap-[10px]">
@@ -361,7 +361,7 @@
 
 </main>
 
-<footer class="relative z-[3] flex flex-wrap items-center gap-2.5 px-6 pb-[46px] pt-[30px] font-mono text-[10px] tracking-[0.12em] text-zinc-500 vine:pl-[162px] vine:pr-10 xl:pl-[190px] xl:pr-14">
+<footer class="relative z-[3] flex flex-wrap items-center gap-2.5 pb-[46px] pt-[30px] font-mono text-[10px] tracking-[0.12em] text-zinc-500 shell">
   <span class="footer-dot h-[5px] w-[5px] rounded-[60%_0_60%_0] bg-emerald-500" aria-hidden="true"></span>
   <span>Ashesh Patel · Toronto, Canada · <a class="transition hover:text-emerald-400" href="mailto:asheshp23@gmail.com">asheshp23@gmail.com</a></span>
 </footer>

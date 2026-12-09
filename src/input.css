@@ -15,6 +15,41 @@
 @layer base {
   :root {
     color-scheme: dark;
+
+    /* The page is one shell: a rail for the vine, the reading column,
+       and a gutter. Everything that spans the page (the bar, the
+       column, the footer, the vine) is placed from these, so the group
+       stays together and centres once the window is wider than it. */
+    --rail: 24px;
+    --gutter: 24px;
+    --column: 100%;
+    --shell: calc(var(--rail) + var(--column) + var(--gutter));
+    /* 100% resolves against each user's own containing block, which is
+       the viewport for the fixed bar and vine and the body for the
+       rest. Both exclude the scrollbar, so they agree. */
+    --edge: max(0px, calc((100% - var(--shell)) / 2));
+  }
+
+  @media (min-width: 54rem) {
+    :root {
+      --rail: 162px;
+      --gutter: 40px;
+      --column: 820px;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    :root {
+      --rail: 190px;
+      --gutter: 56px;
+      --column: 900px;
+    }
+  }
+
+  @media (min-width: 100rem) {
+    :root {
+      --column: 980px;
+    }
   }
 
   html {
@@ -41,6 +76,14 @@
 }
 
 @layer components {
+  /* Anything that runs the width of the page. The padding, not a
+     max-width, does the centring, so a full-bleed background such as
+     the bar's fade still reaches both edges of the window. */
+  .shell {
+    padding-left: calc(var(--edge) + var(--rail));
+    padding-right: calc(var(--edge) + var(--gutter));
+  }
+
   /* Fraunces is a variable face; these settings are what give it the
      soft, slightly wonky cut the rest of the page is built around. */
   .display {
@@ -62,6 +105,9 @@
   }
 
   /* ── the vine ─────────────────────────────────────────────── */
+  /* The rail travels with the column rather than with the window. */
+  #vine { left: var(--edge); }
+
   .stem-svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .stem-ghost { stroke: var(--color-emerald-600); stroke-width: 1.2; stroke-dasharray: 2 8; opacity: 0.22; }
   .stem { stroke: var(--color-emerald-500); stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; }
