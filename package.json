@@ -8,7 +8,8 @@
     "dev": "tailwindcss -i src/input.css -o css/site.css --watch",
     "serve": "python3 -m http.server 4321",
     "og": "bash scripts/render-og.sh",
-    "resume": "bash scripts/render-resume.sh"
+    "resume": "bash scripts/render-resume.sh",
+    "fonts": "bash scripts/fetch-fonts.sh"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",

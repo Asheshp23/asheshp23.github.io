@@ -20,6 +20,8 @@ npm run build
 
 `npm run dev` rebuilds on every save, and `npm run serve` puts the site on http://localhost:4321. The Tailwind theme, the vine styles and the print rules live in `src/input.css`.
 
+`npm run fonts` rebuilds `fonts/` from Google Fonts: the latin subset only, with the variable axes clamped to the values the stylesheet uses. Run it only to take a new version or to widen an axis, and keep the clamps in `scripts/fetch-fonts.sh` in step with `src/input.css`, because a weight or optical size outside them is silently clamped rather than reported. `npm run resume` prints the home page to `ashesh-patel-resume.pdf` through the print stylesheet.
+
 `npm run og` re-renders the link preview cards in `share/` from `src/og-card.html`, using headless Chrome so they get the real fonts. Run it after changing a card's words and commit the PNGs; nothing rebuilds them automatically.
 
 The `ashesh-patel.github.io/` folder holds one small page that forwards the repository's old project-page address to the root. Leave it in place while links to that address are still in circulation.
