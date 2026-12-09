@@ -415,9 +415,20 @@
   const STEM_SPAN = 0.94;          // the last 6% of the stem is the bloom's own
   const stemLen = stem.getTotalLength();
 
+  // A leaf is not symmetrical: one lobe runs fuller than the other, the
+  // midrib bends, and the veins branch off it rather than running down
+  // the middle. The stalk is what the node's seed appears to hold.
   const leafSVG = '<svg class="leaf" viewBox="0 0 24 26" fill="none" aria-hidden="true">'
-    + '<path d="M12 25C3.5 18.5 3 8.5 12 1c9 7.5 8.5 17.5 0 24z" stroke-linejoin="round"/>'
-    + '<line x1="12" y1="2" x2="12" y2="24"/></svg>';
+    + '<path class="vein" d="M12 25.2C11.7 23.6 11.6 22.2 11.9 20.9"/>'
+    + '<path class="blade" d="M11.9 20.9C8.2 18.4 4.2 14.6 4.9 9.9C5.6 5.4 10.6 3.2 13.1 1.4'
+    +   'C14.6 4 17.9 8.4 17.6 13.2C17.1 17 14.6 19.6 11.9 20.9Z" stroke-linejoin="round"/>'
+    + '<path class="vein" d="M11.9 20.9C11 16.2 11.3 8 13.1 1.4"/>'
+    + '<path class="vein" d="M11.3 16.3C9.8 15.2 8 13.9 6.6 12"/>'
+    + '<path class="vein" d="M11.4 15.9C13 15 14.8 13.8 16 12.2"/>'
+    + '<path class="vein" d="M11.5 11.4C10.3 10.1 9.1 8.8 8.3 7.2"/>'
+    + '<path class="vein" d="M11.7 11C13 10 14.2 8.8 15 7.4"/>'
+    + '<path class="vein" d="M12 7C11.2 6.1 10.5 5.3 10 4.3"/>'
+    + '<path class="vein" d="M12.2 6.6C13.2 5.9 13.9 5.1 14.4 4.1"/></svg>';
 
   const nodes = sections.map((sec, i) => {
     const a = document.createElement('a');
@@ -431,19 +442,46 @@
     const seed = a.querySelector('.seed');
     // every leaf starts furled; draw() unfurls them as the stem reaches each one
     leaf.style.opacity = 0;
-    leaf.style.transform = 'rotate(-14deg) scale(0.1)';
+    leaf.style.transform = 'rotate(-16deg) scale(0.08)';
     seed.style.transform = 'scale(0.34)';
-    return { root: a, sec, seed, leaf, tilt: 26 + jitter(i) * 34, at: 0, open: null };
+    // No two leaves sit alike: each has its own angle, its own size, and
+    // alternating leaves mirror, so the fuller lobe changes sides.
+    return {
+      root: a, sec, seed, leaf, at: 0, open: null,
+      // jitter() spans -0.5 to 0.5, so these are centres, not floors
+      tilt: 28 + jitter(i) * 34,
+      size: (0.97 + jitter(i + 3) * 0.2).toFixed(2),
+      flip: i % 2 ? -1 : 1
+    };
   });
 
   const bloom = document.createElement('div');
   bloom.className = 'bloom';
   bloom.setAttribute('aria-hidden', 'true');
-  bloom.innerHTML = '<svg width="34" height="34" viewBox="0 0 34 34">'
-    + [0, 60, 120, 180, 240, 300].map(ang =>
-        '<ellipse cx="17" cy="9.5" rx="4.6" ry="7.4" transform="rotate(' + ang + ' 17 17)" fill="rgba(253,164,175,0.30)" stroke="#fda4af" stroke-width="1"/>'
-      ).join('')
-    + '<circle cx="17" cy="17" r="3.1" fill="#fcd34d"/></svg>';
+  // Petals in two rounds, none of them the same size and none of them
+  // evenly spaced. The even spokes of the first version read as a cog.
+  const petalPath = 'M17 16.8C13.6 15.4 11.8 11.8 13.1 8.1C14 5.5 15.9 3.8 17.4 3.5'
+    + 'C19 4.4 20.7 6.4 21.1 9.2C21.6 12.9 20.2 15.6 17 16.8Z';
+  // The back round carries no outline. Drawing it gives the petals a
+  // lattice of crossing lines, which reads as a cog rather than depth.
+  const petal = (ang, s, fill, op, line) =>
+    '<path d="' + petalPath + '" transform="rotate(' + ang + ' 17 17) translate(17 17) scale('
+    + s + ') translate(-17 -17)" fill="' + fill + '"'
+    + (line ? ' stroke="#fda4af" stroke-width="' + (0.85 / s).toFixed(2) + '" stroke-linejoin="round"' : '')
+    + ' opacity="' + op + '"/>';
+  const stamen = (ang, i) => {
+    const r = 4.2 + (i % 2) * 0.6, t = ang * Math.PI / 180;
+    return '<circle cx="' + (17 + r * Math.cos(t)).toFixed(1) + '" cy="'
+      + (17 + r * Math.sin(t)).toFixed(1) + '" r="0.72" fill="#fde68a"/>';
+  };
+  bloom.innerHTML = '<svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true">'
+    + [[6, 1], [79, 0.94], [147, 1.03], [216, 0.97], [289, 1]]
+        .map(p => petal(p[0], p[1], 'rgba(253,164,175,0.26)', 0.9, false)).join('')
+    + [[41, 0.76], [117, 0.7], [185, 0.79], [253, 0.72], [321, 0.75]]
+        .map(p => petal(p[0], p[1], 'rgba(253,164,175,0.34)', 1, true)).join('')
+    + '<circle cx="17" cy="17" r="2.9" fill="#fcd34d"/>'
+    + [0, 58, 121, 177, 239, 302].map(stamen).join('')
+    + '</svg>';
   vine.append(bloom);
 
   const tip = stem.getPointAtLength(stemLen);
@@ -492,8 +530,8 @@
       n.seed.style.transform = 'scale(' + (open ? 1 : 0.34) + ')';
       n.leaf.style.opacity = open ? 1 : 0;
       n.leaf.style.transform = open
-        ? 'rotate(' + n.tilt.toFixed(1) + 'deg) scale(1)'
-        : 'rotate(-14deg) scale(0.1)';
+        ? 'rotate(' + n.tilt.toFixed(1) + 'deg) scaleX(' + n.flip + ') scale(' + n.size + ')'
+        : 'rotate(-16deg) scaleX(' + n.flip + ') scale(0.08)';
     });
 
     bloom.classList.toggle('open', p > 0.965);
