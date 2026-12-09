@@ -20,6 +20,8 @@ npm run build
 
 `npm run dev` rebuilds on every save, and `npm run serve` puts the site on http://localhost:4321. The Tailwind theme, the vine styles and the print rules live in `src/input.css`.
 
+The `ashesh-patel.github.io/` folder holds one small page that forwards the repository's old project-page address to the root. Leave it in place while links to that address are still in circulation.
+
 ## Where this is going
 
 The industry is pointing at agents, on-device models and spatial computing. I take one up when it makes an app quieter, more private, or less work to use, and leave it alone when it only makes the app newer.
